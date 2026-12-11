@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-## Sparkle 2.9.5
+## Sparkle 2.10.1
 
 Battery Panic includes Sparkle for application updates.
 

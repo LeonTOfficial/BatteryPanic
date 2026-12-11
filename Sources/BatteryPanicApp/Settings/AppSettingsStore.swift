@@ -12,6 +12,7 @@ struct AlarmSettingsSnapshot: Equatable {
     let isPaused: Bool
     let pauseUntil: Date?
     let hasCompletedOnboarding: Bool
+    let festiveModeEnabled: Bool
 
     init(
         thresholdPercentage: Int,
@@ -24,7 +25,8 @@ struct AlarmSettingsSnapshot: Equatable {
         selectedSoundName: String,
         isPaused: Bool,
         pauseUntil: Date? = nil,
-        hasCompletedOnboarding: Bool
+        hasCompletedOnboarding: Bool,
+        festiveModeEnabled: Bool = false
     ) {
         self.thresholdPercentage = thresholdPercentage
         self.chargeReminderEnabled = chargeReminderEnabled
@@ -37,6 +39,17 @@ struct AlarmSettingsSnapshot: Equatable {
         self.isPaused = isPaused
         self.pauseUntil = pauseUntil
         self.hasCompletedOnboarding = hasCompletedOnboarding
+        self.festiveModeEnabled = festiveModeEnabled
+    }
+}
+
+enum SeasonalAppearancePolicy {
+    static func shouldShowFestiveAccents(
+        enabled: Bool,
+        date: Date = Date(),
+        calendar: Calendar = .current
+    ) -> Bool {
+        enabled && calendar.component(.month, from: date) == 12
     }
 }
 
@@ -55,6 +68,7 @@ final class AppSettingsStore {
         static let pauseUntil = "pauseUntil"
         static let hasCompletedOnboarding = "hasCompletedOnboarding"
         static let completedOnboardingVersion = "completedOnboardingVersion"
+        static let festiveModeEnabled = "festiveModeEnabled"
         static let migratedLegacyBundleSettings = "migratedLegacyBundleSettings"
     }
 
@@ -75,7 +89,8 @@ final class AppSettingsStore {
             Keys.pulseIntensity: 1.0,
             Keys.soundEnabled: true,
             Keys.selectedSoundName: WarningSound.defaultSound.name,
-            Keys.hasCompletedOnboarding: false
+            Keys.hasCompletedOnboarding: false,
+            Keys.festiveModeEnabled: true
         ])
         migrateLegacyBundleSettingsIfNeeded()
         defaults.removeObject(forKey: Keys.legacyIsPaused)
@@ -95,7 +110,8 @@ final class AppSettingsStore {
             selectedSoundName: selectedSoundName,
             isPaused: pauseUntil != nil,
             pauseUntil: pauseUntil,
-            hasCompletedOnboarding: hasCompletedOnboarding
+            hasCompletedOnboarding: hasCompletedOnboarding,
+            festiveModeEnabled: defaults.bool(forKey: Keys.festiveModeEnabled)
         )
     }
 
@@ -154,7 +170,8 @@ final class AppSettingsStore {
             Keys.selectedSoundName,
             Keys.pauseUntil,
             Keys.hasCompletedOnboarding,
-            Keys.completedOnboardingVersion
+            Keys.completedOnboardingVersion,
+            Keys.festiveModeEnabled
         ]
 
         let currentDomain = Bundle.main.bundleIdentifier
@@ -224,8 +241,16 @@ final class AppSettingsStore {
         notify()
     }
 
+    func setFestiveModeEnabled(_ enabled: Bool) {
+        defaults.set(enabled, forKey: Keys.festiveModeEnabled)
+        notify()
+    }
+
     func snoozeAlarm(for duration: TimeInterval = AppConstants.alarmSnoozeDuration) {
-        defaults.set(Date().addingTimeInterval(duration), forKey: Keys.pauseUntil)
+        let safeDuration = duration.isFinite
+            ? duration.clamped(to: 1...AppConstants.alarmSnoozeDuration)
+            : AppConstants.alarmSnoozeDuration
+        defaults.set(Date().addingTimeInterval(safeDuration), forKey: Keys.pauseUntil)
         notify()
     }
 

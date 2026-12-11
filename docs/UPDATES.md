@@ -37,7 +37,7 @@ python3 scripts/check_sparkle_release_notes.py \
 ```
 
 Do not use a fragment-only link such as `<a href="#changes">` for the scroll
-cue. Sparkle 2.9.5 downloads the HTML, disables page JavaScript unless the host
+cue. Sparkle 2.10.1 downloads the HTML, disables page JavaScript unless the host
 app explicitly opts in, and loads the data with the parent directory as its
 base URL. After the initial load, its web view treats navigation as an external
 link. A fragment-only cue can therefore resolve to the release-notes parent and
@@ -94,17 +94,17 @@ swift test
 
 ```bash
 ./scripts/check_version_consistency.sh
-swift scripts/verify_appcast_update.swift outputs/Battery.Panic.0.7.0.zip
+swift scripts/verify_appcast_update.swift outputs/Battery.Panic.0.8.0.zip
 ```
 
 5. Commit `appcast.xml` and release notes. Do not rebuild or replace the signed ZIP afterward.
 6. Push the reviewed commits and wait for CI.
-7. Create a GitHub release tag matching the approved `main` commit, for example `v0.7.0`.
+7. Create a GitHub release tag matching the approved `main` commit, for example `v0.8.0`.
 8. Upload:
 
 ```text
-outputs/Battery.Panic.0.7.0.zip
-outputs/Battery.Panic.0.7.0.dmg
+outputs/Battery.Panic.0.8.0.zip
+outputs/Battery.Panic.0.8.0.dmg
 ```
 
 The appcast should point to the ZIP because Sparkle installs app updates from the ZIP archive. The DMG is still useful for first-time manual installation.

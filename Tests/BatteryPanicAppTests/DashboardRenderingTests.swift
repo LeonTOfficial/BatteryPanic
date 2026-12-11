@@ -998,6 +998,9 @@ final class DashboardRenderingTests: XCTestCase {
         let suiteName = "BatteryPanicDashboardTests.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
         defer { defaults.removePersistentDomain(forName: suiteName) }
+        let isFestivePreview = ProcessInfo.processInfo.environment[
+            "BATTERY_PANIC_DASHBOARD_PREVIEW_FESTIVE"
+        ] == "1"
         let settings = AlarmSettingsSnapshot(
             thresholdPercentage: 20,
             chargeReminderEnabled: true,
@@ -1009,7 +1012,8 @@ final class DashboardRenderingTests: XCTestCase {
             selectedSoundName: WarningSound.defaultSound.name,
             isPaused: true,
             pauseUntil: Date().addingTimeInterval(24 * 60),
-            hasCompletedOnboarding: true
+            hasCompletedOnboarding: true,
+            festiveModeEnabled: isFestivePreview
         )
         let model = BatteryDashboardViewModel(
             settings: settings,
@@ -1071,7 +1075,12 @@ final class DashboardRenderingTests: XCTestCase {
             .background(Color(nsColor: .windowBackgroundColor))
             .environment(\.colorScheme, .light)
         let hostingView = NSHostingView(rootView: content)
-        hostingView.frame = NSRect(x: 0, y: 0, width: 426, height: 505)
+        hostingView.frame = NSRect(
+            x: 0,
+            y: 0,
+            width: 426,
+            height: isFestivePreview ? 650 : 570
+        )
         hostingView.appearance = NSAppearance(named: .aqua)
 
         let window = NSWindow(
@@ -1118,15 +1127,18 @@ final class DashboardRenderingTests: XCTestCase {
         let pngData = try XCTUnwrap(representation.representation(using: .png, properties: [:]))
 
         XCTAssertEqual(hostingView.bounds.width, 426)
-        if isPickerPreview && !capturesAnimatedPicker {
-            XCTAssertGreaterThanOrEqual(hostingView.bounds.height, 475)
-            XCTAssertLessThanOrEqual(hostingView.bounds.height, 485)
+        if isFestivePreview && !capturesAnimatedPicker {
+            XCTAssertGreaterThanOrEqual(hostingView.bounds.height, 548)
+            XCTAssertLessThanOrEqual(hostingView.bounds.height, isPickerPreview ? 592 : 554)
+        } else if isPickerPreview && !capturesAnimatedPicker {
+            XCTAssertGreaterThanOrEqual(hostingView.bounds.height, 516)
+            XCTAssertLessThanOrEqual(hostingView.bounds.height, 522)
         } else if !capturesAnimatedPicker {
-            XCTAssertGreaterThanOrEqual(hostingView.bounds.height, 438)
-            XCTAssertLessThanOrEqual(hostingView.bounds.height, 442)
+            XCTAssertGreaterThanOrEqual(hostingView.bounds.height, 479)
+            XCTAssertLessThanOrEqual(hostingView.bounds.height, 483)
         } else {
-            XCTAssertGreaterThan(hostingView.bounds.height, 440)
-            XCTAssertLessThanOrEqual(hostingView.bounds.height, 490)
+            XCTAssertGreaterThan(hostingView.bounds.height, 481)
+            XCTAssertLessThanOrEqual(hostingView.bounds.height, 525)
         }
         XCTAssertGreaterThan(pngData.count, 20_000, "The dashboard render should contain real UI, not a blank frame.")
 

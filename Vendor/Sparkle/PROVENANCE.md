@@ -1,10 +1,10 @@
 # Sparkle Provenance
 
-- Version: 2.9.5
-- Upstream: https://github.com/sparkle-project/Sparkle/releases/tag/2.9.5
-- Release archive: `Sparkle-2.9.5.tar.xz`
-- Archive SHA-256: `015336b601493e05c237964954bff6191370003d94edefe663724c88840d73cc`
-- Retrieved: 2026-08-08
+- Version: 2.10.1
+- Upstream: https://github.com/sparkle-project/Sparkle/releases/tag/2.10.1
+- Release archive: `Sparkle-2.10.1.tar.xz`
+- Archive SHA-256: `1a856d2a9edb8e628de88121d7be04cf0e2167f8641650b78fca00b14244cf27`
+- Retrieved: 2026-12-11
 
 `Sparkle.framework`, the command-line tools, `LICENSE`, and `INSTALL` come from
 that official archive. The universal framework remains inside the repository's

@@ -18,6 +18,7 @@ final class AppCoordinator {
     private var alarmVisible = false
     private var chargeReminderVisible = false
     private var chargeReminderShownThisSession = false
+    private var chargeCompletionShownThisSession = false
     private var chargeReminderArmedThisSession = false
     private var chargeReminderToken = UUID()
     private var testAlarmVisible = false
@@ -172,6 +173,7 @@ final class AppCoordinator {
         let settings = settingsStore.snapshot()
         if AlarmPolicy.shouldResetChargeReminder(status: status, settings: settings) {
             chargeReminderShownThisSession = false
+            chargeCompletionShownThisSession = false
             chargeReminderArmedThisSession = false
             hideChargeReminder()
         }
@@ -194,6 +196,7 @@ final class AppCoordinator {
                 pulseSpeed: settings.pulseSpeed,
                 pulseIntensity: isCritical ? max(settings.pulseIntensity, 1.35) : settings.pulseIntensity,
                 displayMode: isCritical ? .criticalBattery : .lowBattery,
+                festiveAccentsEnabled: showsFestiveAccents(using: settings),
                 isTest: false
             )
             alarmVisible = true
@@ -206,12 +209,19 @@ final class AppCoordinator {
             hideActiveAlarm()
         }
 
-        if AlarmPolicy.shouldShowChargeReminder(
+        let shouldShowConfiguredReminder = AlarmPolicy.shouldShowChargeReminder(
             status: status,
             settings: settings,
             alreadyShownThisSession: chargeReminderShownThisSession,
             hasObservedBelowThresholdThisSession: chargeReminderArmedThisSession
-        ) {
+        )
+        let shouldShowFullChargeConfirmation = AlarmPolicy.shouldShowChargeCompletion(
+            status: status,
+            settings: settings,
+            completionAlreadyShownThisSession: chargeCompletionShownThisSession,
+            hasObservedBelowThresholdThisSession: chargeReminderArmedThisSession
+        )
+        if shouldShowConfiguredReminder || shouldShowFullChargeConfirmation {
             showChargeReminder(status: status, settings: settings)
         }
     }
@@ -231,6 +241,9 @@ final class AppCoordinator {
         chargeReminderToken = token
         chargeReminderVisible = true
         chargeReminderShownThisSession = true
+        if status.percentage >= 100 {
+            chargeCompletionShownThisSession = true
+        }
 
         overlayManager.show(
             status: status,
@@ -238,11 +251,14 @@ final class AppCoordinator {
             pulseSpeed: 0.85,
             pulseIntensity: 0.95,
             displayMode: .chargeReminder,
+            festiveAccentsEnabled: showsFestiveAccents(using: settings),
             isTest: false
         )
         menuBarController.setAlarmVisible(true, mode: .chargeReminder)
         cancelSoundPreview()
-        playWarningSound(using: settings, looping: false)
+        if settings.soundEnabled {
+            soundPlayer.playChargeConfirmation()
+        }
 
         DispatchQueue.main.asyncAfter(deadline: .now() + AppConstants.previewAlarmDuration) { [weak self] in
             guard let self, self.chargeReminderVisible, self.chargeReminderToken == token else { return }
@@ -270,7 +286,7 @@ final class AppCoordinator {
     }
 
     private func openGitHub() {
-        guard let url = URL(string: "https://github.com/LeonTOfficial") else { return }
+        guard let url = URL(string: "https://github.com/LeonTOfficial/BatteryPanic") else { return }
         NSWorkspace.shared.open(url)
     }
 
@@ -320,6 +336,7 @@ final class AppCoordinator {
             pulseSpeed: settings.pulseSpeed,
             pulseIntensity: settings.pulseIntensity,
             displayMode: .lowBattery,
+            festiveAccentsEnabled: showsFestiveAccents(using: settings),
             isTest: true
         )
         if settings.soundEnabled {
@@ -364,19 +381,11 @@ final class AppCoordinator {
 
     private func playPreviewSound(named soundName: String) {
         let warningSound = WarningSound.sound(named: soundName)
-        if warningSound.source == .siren {
+        switch warningSound.source {
+        case .siren, .warmChime, .winterBells:
             soundPlayer.playWarning(named: soundName)
-        } else {
+        case .system:
             soundPlayer.playLoopingWarning(named: soundName)
-        }
-    }
-
-    private func playWarningSound(using settings: AlarmSettingsSnapshot, looping: Bool = false) {
-        guard settings.soundEnabled else { return }
-        if looping {
-            soundPlayer.playLoopingWarning(named: settings.selectedSoundName)
-        } else {
-            soundPlayer.playWarning(named: settings.selectedSoundName)
         }
     }
 
@@ -406,5 +415,11 @@ final class AppCoordinator {
             return
         }
         synchronizeActiveAlarmSound(using: settingsStore.snapshot())
+    }
+
+    private func showsFestiveAccents(using settings: AlarmSettingsSnapshot) -> Bool {
+        SeasonalAppearancePolicy.shouldShowFestiveAccents(
+            enabled: settings.festiveModeEnabled
+        )
     }
 }

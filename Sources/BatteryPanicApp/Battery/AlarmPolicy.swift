@@ -35,6 +35,21 @@ enum AlarmPolicy {
         return status.percentage < settings.chargeReminderThresholdPercentage
     }
 
+    static func shouldShowChargeCompletion(
+        status: BatteryStatus,
+        settings: AlarmSettingsSnapshot,
+        completionAlreadyShownThisSession: Bool,
+        hasObservedBelowThresholdThisSession: Bool
+    ) -> Bool {
+        guard !settings.isPaused else { return false }
+        guard settings.chargeReminderEnabled else { return false }
+        guard !completionAlreadyShownThisSession else { return false }
+        guard hasObservedBelowThresholdThisSession else { return false }
+        guard status.hasBattery else { return false }
+        guard status.isPluggedIn else { return false }
+        return status.percentage >= 100
+    }
+
     static func shouldResetChargeReminder(status: BatteryStatus, settings: AlarmSettingsSnapshot) -> Bool {
         guard status.hasBattery else { return true }
         guard status.isPluggedIn else { return true }

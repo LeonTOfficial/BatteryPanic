@@ -185,6 +185,42 @@ struct AlarmPolicyTestRunner {
 
         do {
             let status = BatteryStatus(
+                percentage: 100,
+                powerSource: .acPower,
+                isCharging: false,
+                hasBattery: true
+            )
+            suite.expect(
+                "shows full-charge confirmation after an earlier threshold reminder",
+                AlarmPolicy.shouldShowChargeCompletion(
+                    status: status,
+                    settings: settings(threshold: 10, chargeThreshold: 80),
+                    completionAlreadyShownThisSession: false,
+                    hasObservedBelowThresholdThisSession: true
+                )
+            )
+            suite.expect(
+                "does not repeat full-charge confirmation in the same charging session",
+                !AlarmPolicy.shouldShowChargeCompletion(
+                    status: status,
+                    settings: settings(threshold: 10, chargeThreshold: 80),
+                    completionAlreadyShownThisSession: true,
+                    hasObservedBelowThresholdThisSession: true
+                )
+            )
+            suite.expect(
+                "does not show full-charge confirmation immediately after launch",
+                !AlarmPolicy.shouldShowChargeCompletion(
+                    status: status,
+                    settings: settings(threshold: 10, chargeThreshold: 80),
+                    completionAlreadyShownThisSession: false,
+                    hasObservedBelowThresholdThisSession: false
+                )
+            )
+        }
+
+        do {
+            let status = BatteryStatus(
                 percentage: 79,
                 powerSource: .acPower,
                 isCharging: true,

@@ -16,10 +16,10 @@ For normal users, download the finished DMG below. Do **not** use GitHub's **Cod
 
 **Latest app download:**
 
-- [Download Battery Panic 0.7.0 DMG](https://github.com/LeonTOfficial/BatteryPanic/releases/download/v0.7.0/Battery.Panic.0.7.0.dmg)
+- [Download Battery Panic 0.8.0 DMG](https://github.com/LeonTOfficial/BatteryPanic/releases/download/v0.8.0/Battery.Panic.0.8.0.dmg)
 - [All releases and fallback ZIP](https://github.com/LeonTOfficial/BatteryPanic/releases)
 
-Use `Battery.Panic.0.7.0.zip` only as a fallback if the DMG does not work.
+Use `Battery.Panic.0.8.0.zip` only as a fallback if the DMG does not work.
 
 DMG install:
 
@@ -66,22 +66,24 @@ See the full install guide: [`docs/INSTALL.md`](docs/INSTALL.md).
 ## Features
 
 - Native macOS menu bar app.
+- Optional festive December dashboard and warning-overlay accents that keep thresholds and critical wording unchanged and can be disabled in Settings.
+- Modern protection overview for low-battery, charging-reminder, and sound settings.
 - Native menu dashboard with real battery percentage, remaining time, power state, health, and alarm state.
-- Private on-device battery history with 30-minute, one-hour, one-day, and one-week views.
+- Private on-device battery history in a modern rounded card with 30-minute, one-hour, one-day, and one-week views.
 - Smooth history chart with exact hover values, average drain, short forecast, and real charging segments.
 - Green, orange, red, and charging-aware menu bar battery states.
 - Red percentage-only menu bar pulse while a low-battery alarm is paused for 30 minutes.
 - Red pulsing full-screen overlay across connected displays.
 - Estimated battery time in the red warning overlay when macOS provides it.
 - Adjustable low-battery threshold.
-- Charging reminder while plugged in, enabled by default at 80%.
+- Charging reminder while plugged in, enabled by default at 80%, with a separate positive confirmation chime and an explicit green “Fully charged” state at 100%.
 - Automatic critical mode at 2% or below with stronger warning text and glow.
 - Adjustable overlay pulse speed and pulse intensity.
-- Built-in continuous Battery Panic siren plus selectable macOS system warning sounds.
+- Built-in continuous Battery Panic Siren, a new selectable synthesized Warm Chime, and macOS system warning sounds.
 - Test buttons for both the red overlay and the selected sound.
 - Live in-settings overlay preview that updates while you move pulse controls.
 - Fixed short 4-second red-screen preview for safe testing.
-- Secure Sparkle 2.9.5 updates with daily checks and automatic background installation when macOS permits it.
+- Secure Sparkle 2.10.1 updates with daily checks and automatic background installation when macOS permits it.
 - Manual **Check for Updates...** action remains available in the menu bar.
 - Optional launch at login.
 - First-run welcome/setup window.
@@ -113,7 +115,7 @@ The charging reminder is separate: when enabled, it shows one short green/blue r
 - **Pulse red overlay:** enables or disables the animated overlay pulse.
 - **Pulse speed:** controls how fast the warning breathes.
 - **Pulse intensity:** controls how strong the red wash and glow are.
-- **Warning sound:** choose the built-in Battery Panic Siren or macOS system sounds such as Basso, Ping, Glass, Hero, and more. Warning sounds can repeat during a real alarm until the alert ends.
+- **Warning sound:** choose the built-in Battery Panic Siren, the synthesized Warm Chime, or macOS system sounds such as Basso, Ping, Glass, Hero, and more. Warning sounds can repeat during a real alarm until the alert ends; charging reminders always use their own positive confirmation chime.
 - **Test Sound:** plays the selected warning sound immediately.
 - **Preview Red Screen / Preview 4s Alarm:** shows the overlay for about four seconds using a safe simulated low-battery state.
 - **Start at login:** registers Battery Panic as a macOS login item.

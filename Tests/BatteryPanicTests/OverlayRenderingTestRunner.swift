@@ -12,12 +12,13 @@ struct OverlayRenderingTestRunner {
             .appendingPathComponent(".build/overlay-previews", isDirectory: true)
         try FileManager.default.createDirectory(at: outputDirectory, withIntermediateDirectories: true)
 
-        let cases: [(name: String, mode: OverlayDisplayMode, percentage: Int, isTest: Bool)] = [
-            ("low-battery", .lowBattery, 10, false),
-            ("test-alarm", .lowBattery, 10, true),
-            ("critical-battery", .criticalBattery, 2, false),
-            ("charging-reminder", .chargeReminder, 80, false),
-            ("charging-reminder-full", .chargeReminder, 100, false),
+        let cases: [(name: String, mode: OverlayDisplayMode, percentage: Int, isTest: Bool, festive: Bool)] = [
+            ("low-battery", .lowBattery, 10, false, false),
+            ("festive-low-battery", .lowBattery, 10, false, true),
+            ("test-alarm", .lowBattery, 10, true, false),
+            ("critical-battery", .criticalBattery, 2, false, false),
+            ("charging-reminder", .chargeReminder, 80, false, false),
+            ("charging-reminder-full", .chargeReminder, 100, false, false),
         ]
 
         var suite = TestSuite()
@@ -26,18 +27,21 @@ struct OverlayRenderingTestRunner {
                 mode: testCase.mode,
                 percentage: testCase.percentage,
                 isTest: testCase.isTest,
+                festive: testCase.festive,
                 pulses: [0.08, 0.34, 0.67, 0.92]
             )
             let fresh = render(
                 mode: testCase.mode,
                 percentage: testCase.percentage,
                 isTest: testCase.isTest,
+                festive: testCase.festive,
                 pulses: [0.92]
             )
             let lowPulse = render(
                 mode: testCase.mode,
                 percentage: testCase.percentage,
                 isTest: testCase.isTest,
+                festive: testCase.festive,
                 pulses: [0.08]
             )
 
@@ -58,6 +62,7 @@ struct OverlayRenderingTestRunner {
                 mode: testCase.mode,
                 percentage: testCase.percentage,
                 isTest: testCase.isTest,
+                festive: testCase.festive,
                 pulse: 0.92
             )
             let png = preview.representation(using: .png, properties: [:])
@@ -77,6 +82,7 @@ struct OverlayRenderingTestRunner {
                 in: preview,
                 canvasSize: canvasSize,
                 mode: testCase.mode,
+                festive: testCase.festive,
                 name: testCase.name,
                 suite: &suite
             )
@@ -85,6 +91,7 @@ struct OverlayRenderingTestRunner {
                 mode: testCase.mode,
                 percentage: testCase.percentage,
                 isTest: testCase.isTest,
+                festive: testCase.festive,
                 pulse: 0.92,
                 canvasSize: compactCanvasSize
             )
@@ -92,6 +99,7 @@ struct OverlayRenderingTestRunner {
                 in: compactPreview,
                 canvasSize: compactCanvasSize,
                 mode: testCase.mode,
+                festive: testCase.festive,
                 name: "\(testCase.name) at 1280x800",
                 suite: &suite
             )
@@ -109,6 +117,7 @@ struct OverlayRenderingTestRunner {
         mode: OverlayDisplayMode,
         percentage: Int,
         isTest: Bool,
+        festive: Bool,
         pulses: [CGFloat]
     ) -> NSBitmapImageRep {
         let width = Int(canvasSize.width)
@@ -132,7 +141,12 @@ struct OverlayRenderingTestRunner {
             data.initialize(repeating: 0, count: bitmap.bytesPerRow * bitmap.pixelsHigh)
         }
 
-        let view = configuredView(mode: mode, percentage: percentage, isTest: isTest)
+        let view = configuredView(
+            mode: mode,
+            percentage: percentage,
+            isTest: isTest,
+            festive: festive
+        )
 
         NSGraphicsContext.saveGraphicsState()
         NSGraphicsContext.current = context
@@ -150,6 +164,7 @@ struct OverlayRenderingTestRunner {
         mode: OverlayDisplayMode,
         percentage: Int,
         isTest: Bool,
+        festive: Bool,
         pulse: CGFloat,
         canvasSize: NSSize = canvasSize
     ) -> NSBitmapImageRep {
@@ -157,6 +172,7 @@ struct OverlayRenderingTestRunner {
             mode: mode,
             percentage: percentage,
             isTest: isTest,
+            festive: festive,
             canvasSize: canvasSize
         )
         view.pulseValue = pulse
@@ -171,6 +187,7 @@ struct OverlayRenderingTestRunner {
         mode: OverlayDisplayMode,
         percentage: Int,
         isTest: Bool,
+        festive: Bool,
         canvasSize: NSSize = canvasSize
     ) -> OverlayView {
         let view = OverlayView(frame: NSRect(origin: .zero, size: canvasSize))
@@ -179,6 +196,7 @@ struct OverlayRenderingTestRunner {
         view.pulseEnabled = true
         view.pulseIntensity = mode == .criticalBattery ? 1.35 : 1.0
         view.displayMode = mode
+        view.festiveAccentsEnabled = festive
         view.isTest = isTest
         return view
     }
@@ -187,21 +205,26 @@ struct OverlayRenderingTestRunner {
         in bitmap: NSBitmapImageRep,
         canvasSize: NSSize,
         mode: OverlayDisplayMode,
+        festive: Bool,
         name: String,
         suite: inout TestSuite
     ) {
-        let cardRect = warningCardRect(canvasSize: canvasSize, mode: mode)
+        let cardRect = warningCardRect(canvasSize: canvasSize, mode: mode, festive: festive)
         let scanRect = NSRect(
             x: cardRect.minX + 112,
-            y: cardRect.minY + 8,
+            // Keep decorative garlands outside the text-layout signal.
+            y: cardRect.minY + 20,
             width: cardRect.width - 132,
-            height: cardRect.height - 16
+            height: cardRect.height - 28
         )
         let accentBands = occupiedRowBands(in: bitmap, scanRect: scanRect) { red, green, blue in
             switch mode {
             case .chargeReminder:
-                return green > 125 && blue > 125 && green > red + 35 && blue > red + 35
+                return green > 125 && green > red + 35 && green > blue + 25
             case .criticalBattery, .lowBattery:
+                if festive {
+                    return blue > 150 && blue > red + 55 && blue > green + 18
+                }
                 return red > 150 && red > green + 55 && red > blue + 55
             }
         }
@@ -239,12 +262,22 @@ struct OverlayRenderingTestRunner {
         }
     }
 
-    private static func warningCardRect(canvasSize: NSSize, mode: OverlayDisplayMode) -> NSRect {
-        let width = min(
-            max(canvasSize.width * 0.30, mode == .chargeReminder ? 430 : 470),
-            mode == .chargeReminder ? 520 : 560
-        )
-        let height: CGFloat = 132
+    private static func warningCardRect(
+        canvasSize: NSSize,
+        mode: OverlayDisplayMode,
+        festive: Bool
+    ) -> NSRect {
+        let isFrozenWarning = festive && mode != .chargeReminder
+        let width: CGFloat
+        if isFrozenWarning {
+            width = min(max(canvasSize.width * 0.34, 520), 620)
+        } else {
+            width = min(
+                max(canvasSize.width * 0.30, mode == .chargeReminder ? 430 : 470),
+                mode == .chargeReminder ? 520 : 560
+            )
+        }
+        let height: CGFloat = isFrozenWarning ? 150 : 132
         return NSRect(
             x: (canvasSize.width - width) / 2,
             y: (canvasSize.height - height) / 2,

@@ -4,7 +4,7 @@ Battery Panic's current local/public packaging path is honest about its limits:
 
 - The app binary is built for the architecture of the build Mac. Current public
   packages are Apple Silicon (`arm64`) only.
-- Sparkle 2.9.5 is universal (`arm64` and `x86_64`), but that does not make the
+- Sparkle 2.10.1 is universal (`arm64` and `x86_64`), but that does not make the
   containing Battery Panic executable universal.
 - Local packages are ad-hoc signed inside-out and verified after assembly.
 - They are not Developer ID signed and are not notarized by Apple.

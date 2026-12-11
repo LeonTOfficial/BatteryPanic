@@ -22,8 +22,9 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         static let minimumStatusItemLength: CGFloat = 58
         static let statusItemPadding: CGFloat = 32
         static let dashboardWidth: CGFloat = 426
-        static let dashboardHeight: CGFloat = 376
-        static let pausedDashboardHeight: CGFloat = 440
+        static let dashboardHeight: CGFloat = 417
+        static let pausedDashboardHeight: CGFloat = 481
+        static let festiveBannerHeight: CGFloat = 69
         static let expandedRangePickerHeight: CGFloat = 38
         static let rangePickerTransitionDuration: TimeInterval = 0.30
     }
@@ -387,11 +388,14 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         let rangePickerHeight = dashboardModel.isRangePickerExpanded
             ? Layout.expandedRangePickerHeight
             : 0
+        let festiveBannerHeight = SeasonalAppearancePolicy.shouldShowFestiveAccents(
+            enabled: settings.festiveModeEnabled
+        ) ? Layout.festiveBannerHeight : 0
         dashboardView.frame = NSRect(
             x: 0,
             y: 0,
             width: Layout.dashboardWidth,
-            height: baseHeight + rangePickerHeight
+            height: baseHeight + rangePickerHeight + festiveBannerHeight
         )
     }
 

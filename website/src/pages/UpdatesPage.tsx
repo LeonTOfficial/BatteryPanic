@@ -3,22 +3,32 @@ import { RefreshCw, Sparkles, Battery, LayoutPanelTop, ShieldCheck, FileText, Ra
 import { links } from "../content";
 
 const latest = [
-  "New updates are checked quietly on launch and reopen, and Sparkle comes forward only when an update exists",
-  "The history range selector stays inside the menu and always starts at Last 30 min",
-  "Charts reveal smoothly from left to right and show stronger grids, genuine charging bolts, and supported forecasts",
-  "Hover points stay on the visible smoothed line while percentage and time remain exact recorded measurements",
-  "Day and week labels appear only while hovering, with real clock and weekday positions",
-  "Long recording pauses are shown as neutral dashed gaps between real endpoints instead of invented history",
-  "Menu action symbols and text now share one optically centered baseline",
+  "December styling now adds a larger frosted card, moving cold mist and snowflakes, heavy ice crystals, and animated lights curled around the screen edge",
+  "New selectable Winter Bells add a festive sound without replacing the original siren or Warm Chime",
+  "A new selectable Warm Chime joins the unchanged Battery Panic Siren",
+  "Charging reminders use a separate ascending confirmation sound and a clear green 100% state",
+  "Battery history now sits in a cleaner rounded card with a clearer range selector",
+  "The new protection overview shows low-battery, charging-reminder, and sound settings at a glance",
+  "Festive accents are optional, local-only, and automatically stay hidden outside December",
+  "Alarm snoozes are defensively capped at the documented 30-minute safety limit",
+  "Sparkle 2.10.1 keeps secure update delivery current while preserving the existing EdDSA trust root",
+  "The GitHub button now opens the Battery Panic repository directly",
 ];
 
 const releaseHistory = [
+  {
+    version: "0.8.0",
+    title: "Festive polish and safer controls",
+    text: "Festive dashboard and alarm accents, friendlier sounds, positive charging feedback, a clearer history card, bounded snoozes, and Sparkle 2.10.1.",
+    href: `${import.meta.env.BASE_URL}sparkle-release-notes/0.8.0/`,
+    current: true,
+  },
   {
     version: "0.7.0",
     title: "Refined history and update notices",
     text: "Reliable update presentation, clearer inline ranges, exact hover behavior, honest offline gaps, and polished chart animation.",
     href: `${import.meta.env.BASE_URL}sparkle-release-notes/0.7.0/`,
-    current: true,
+    current: false,
   },
   {
     version: "0.6.0",
@@ -161,7 +171,7 @@ export function UpdatesPage() {
           >
             <div className="mb-6 flex items-center gap-3">
               <Sparkles className="h-6 w-6 text-brand-red" />
-              <p className="text-sm font-bold uppercase tracking-[0.22em] text-brand-red">Latest 0.7.0 • Build 23</p>
+              <p className="text-sm font-bold uppercase tracking-[0.22em] text-brand-red">Latest 0.8.0 • Build 24</p>
             </div>
             <h2 className="font-display text-3xl font-bold text-white">What's new</h2>
             <div className="mt-6 space-y-4">
@@ -177,8 +187,8 @@ export function UpdatesPage() {
 
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {[
-            { icon: Battery, title: "Exact hover", text: "The marker sits on the visible curve while its percentage and time remain an unchanged recorded observation." },
-            { icon: LayoutPanelTop, title: "Honest gaps", text: "Day and week views mark long recording pauses neutrally without inserting fake battery measurements." },
+            { icon: Battery, title: "Always protected", text: "Seasonal accents never change thresholds, sounds, or the full-screen low-battery warning." },
+            { icon: LayoutPanelTop, title: "Clear settings", text: "The protection overview keeps the three most important warning choices visible at a glance." },
             { icon: ShieldCheck, title: "Private by design", text: "History stays in local Application Support and is never uploaded; no account, analytics, or tracking is added." },
           ].map((item, index) => (
             <motion.article

@@ -5,6 +5,17 @@
         <link>https://github.com/LeonTOfficial/BatteryPanic</link>
         <description>Battery Panic app updates.</description>
         <item>
+            <title>0.8.0</title>
+            <pubDate>Fri, 11 Dec 2026 15:28:56 +0100</pubDate>
+            <link>https://github.com/LeonTOfficial/BatteryPanic</link>
+            <sparkle:version>24</sparkle:version>
+            <sparkle:shortVersionString>0.8.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <sparkle:releaseNotesLink>https://leontofficial.github.io/BatteryPanic/sparkle-release-notes/0.8.0/</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/LeonTOfficial/BatteryPanic/releases/download/v0.8.0/Battery.Panic.0.8.0.zip" length="1493973" type="application/octet-stream" sparkle:edSignature="AwLAuONgqevuGrhhRTCLYoOhTJfxwCmyPgS0vTuBwkTA/YJcpL0nt21BZLzMZsAcpAGWoA28F9/3uWlUvleyCw=="/>
+        </item>
+        <item>
             <title>0.7.0</title>
             <pubDate>Tue, 25 Aug 2026 18:49:45 +0200</pubDate>
             <link>https://github.com/LeonTOfficial/BatteryPanic</link>

@@ -52,7 +52,7 @@ export function DownloadPage() {
             </div>
 
             <p className="mt-5 text-sm text-white/40">
-              Latest public package: Battery Panic 0.7.0 (Build 23) DMG
+              Latest public package: Battery Panic 0.8.0 (Build 24) DMG
             </p>
             <p className="mt-2 text-sm text-white/40">
               Apple silicon (arm64) • ad-hoc signed • not Apple-notarized
