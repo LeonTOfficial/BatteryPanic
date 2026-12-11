@@ -156,7 +156,11 @@ final class SettingsWindowRenderingTests: XCTestCase {
         )
 
         XCTAssertEqual(contentView.bounds.width, 720)
-        XCTAssertEqual(contentView.bounds.height, 860)
+        // AppKit constrains windows to the runner's visible screen. GitHub's
+        // headless macOS display is shorter than a normal desktop, so verify
+        // a useful rendered viewport without coupling the test to one screen.
+        XCTAssertGreaterThanOrEqual(contentView.bounds.height, 620)
+        XCTAssertLessThanOrEqual(contentView.bounds.height, 860)
         XCTAssertGreaterThan(pngData.count, 30_000)
 
         if let outputPath = ProcessInfo.processInfo.environment[
