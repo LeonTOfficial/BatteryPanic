@@ -1,6 +1,6 @@
 # Battery Panic 0.8.0
 
-Battery Panic 0.8.0 adds optional festive December accents, a clearer protection overview, safer alarm snoozes, and Sparkle 2.10.1.
+Battery Panic 0.8.0 adds optional festive December accents, friendlier sounds and charging feedback, a clearer dashboard, safer alarm snoozes, and Sparkle 2.10.1.
 
 ## Download
 
@@ -19,8 +19,12 @@ If macOS warns that the developer cannot be verified, open Privacy & Security se
 ## What's new
 
 - Optional seasonal snowflake styling appears only during December.
+- December warning overlays add a subtle light garland and snowflakes without weakening critical safety wording.
 - A modern protection overview summarizes the most important warning settings.
-- Festive styling is local-only and never changes alarm behavior.
+- A new selectable Warm Chime sits alongside the unchanged Battery Panic Siren.
+- Charging reminders use a separate ascending confirmation sound; a 100% reminder clearly says “Fully charged.”
+- The menu battery-history area has a clearer rounded-card layout and range selector.
+- Festive styling is local-only and never changes alarm thresholds.
 - Alarm snoozes are defensively capped at 30 minutes.
 - Sparkle is updated to 2.10.1 with the existing EdDSA trust root preserved.
 - The GitHub button opens the Battery Panic repository directly.

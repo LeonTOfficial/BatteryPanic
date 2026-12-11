@@ -1079,7 +1079,7 @@ final class DashboardRenderingTests: XCTestCase {
             x: 0,
             y: 0,
             width: 426,
-            height: isFestivePreview ? 580 : 505
+            height: isFestivePreview ? 650 : 570
         )
         hostingView.appearance = NSAppearance(named: .aqua)
 
@@ -1128,17 +1128,17 @@ final class DashboardRenderingTests: XCTestCase {
 
         XCTAssertEqual(hostingView.bounds.width, 426)
         if isFestivePreview && !capturesAnimatedPicker {
-            XCTAssertGreaterThanOrEqual(hostingView.bounds.height, 507)
-            XCTAssertLessThanOrEqual(hostingView.bounds.height, isPickerPreview ? 552 : 511)
+            XCTAssertGreaterThanOrEqual(hostingView.bounds.height, 548)
+            XCTAssertLessThanOrEqual(hostingView.bounds.height, isPickerPreview ? 592 : 554)
         } else if isPickerPreview && !capturesAnimatedPicker {
-            XCTAssertGreaterThanOrEqual(hostingView.bounds.height, 475)
-            XCTAssertLessThanOrEqual(hostingView.bounds.height, 485)
+            XCTAssertGreaterThanOrEqual(hostingView.bounds.height, 516)
+            XCTAssertLessThanOrEqual(hostingView.bounds.height, 522)
         } else if !capturesAnimatedPicker {
-            XCTAssertGreaterThanOrEqual(hostingView.bounds.height, 438)
-            XCTAssertLessThanOrEqual(hostingView.bounds.height, 442)
+            XCTAssertGreaterThanOrEqual(hostingView.bounds.height, 479)
+            XCTAssertLessThanOrEqual(hostingView.bounds.height, 483)
         } else {
-            XCTAssertGreaterThan(hostingView.bounds.height, 440)
-            XCTAssertLessThanOrEqual(hostingView.bounds.height, 490)
+            XCTAssertGreaterThan(hostingView.bounds.height, 481)
+            XCTAssertLessThanOrEqual(hostingView.bounds.height, 525)
         }
         XCTAssertGreaterThan(pngData.count, 20_000, "The dashboard render should contain real UI, not a blank frame.")
 

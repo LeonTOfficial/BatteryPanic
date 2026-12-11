@@ -17,6 +17,7 @@ final class OverlayManager: NSObject {
     private var currentPulseIntensity = 1.0
     private var currentIsTest = false
     private var currentDisplayMode = OverlayDisplayMode.lowBattery
+    private var currentFestiveAccentsEnabled = false
     private let reduceMotionEnabled: () -> Bool
 
     init(reduceMotionEnabled: @escaping () -> Bool = {
@@ -49,6 +50,7 @@ final class OverlayManager: NSObject {
         pulseSpeed: Double,
         pulseIntensity: Double,
         displayMode: OverlayDisplayMode = .lowBattery,
+        festiveAccentsEnabled: Bool = false,
         isTest: Bool
     ) {
         currentStatus = status
@@ -56,6 +58,7 @@ final class OverlayManager: NSObject {
         currentPulseSpeed = pulseSpeed.isFinite ? pulseSpeed.clamped(to: 0.4...2.4) : 1.0
         currentPulseIntensity = pulseIntensity.isFinite ? pulseIntensity.clamped(to: 0.45...1.6) : 1.0
         currentDisplayMode = displayMode
+        currentFestiveAccentsEnabled = festiveAccentsEnabled
         currentIsTest = isTest
 
         if windows.count != NSScreen.screens.count {
@@ -102,6 +105,7 @@ final class OverlayManager: NSObject {
             }
             window.overlayView.pulseIntensity = CGFloat(currentPulseIntensity)
             window.overlayView.displayMode = currentDisplayMode
+            window.overlayView.festiveAccentsEnabled = currentFestiveAccentsEnabled
             window.overlayView.isTest = currentIsTest
             window.overlayView.needsDisplay = true
         }
@@ -150,6 +154,7 @@ final class OverlayManager: NSObject {
                 pulseSpeed: currentPulseSpeed,
                 pulseIntensity: currentPulseIntensity,
                 displayMode: currentDisplayMode,
+                festiveAccentsEnabled: currentFestiveAccentsEnabled,
                 isTest: currentIsTest
             )
         }

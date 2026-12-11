@@ -6,13 +6,20 @@ Battery Panic 0.8.0 adds a calm Christmas-season look, makes important protectio
 
 ### Optional Festive December Style
 
-- A compact snowflake card appears in the menu dashboard during December.
+- A compact snowflake card appears in the menu dashboard during December, and warning overlays gain a subtle light garland and snowflake accents.
 - The seasonal card is enabled by default, can be disabled in Settings, and remains hidden outside December.
-- Festive styling is local-only and never changes alarm thresholds, overlay colors, sounds, or update behavior.
+- Festive styling is local-only and never changes alarm thresholds, critical wording, or update behavior.
+
+### Friendlier Sounds and Charging Feedback
+
+- The new synthesized Warm Chime can be selected without removing or replacing the existing Battery Panic Siren.
+- Charging reminders now use their own short, ascending confirmation chime instead of the selected low-battery warning sound.
+- At 100%, the overlay clearly says “Fully charged” and uses a positive green completion style.
 
 ### Clearer, More Modern Settings
 
 - A new protection overview shows the low-battery threshold, charging reminder, and sound state at a glance.
+- Battery history now appears in a cleaner rounded card with a clearer range selector and chart affordance.
 - The new Appearance section explains exactly when seasonal styling is visible and what it does not change.
 - The GitHub button now opens the Battery Panic repository directly.
 

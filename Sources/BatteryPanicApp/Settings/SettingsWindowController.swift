@@ -460,9 +460,19 @@ final class SettingsWindowController: NSWindowController {
         stack.addArrangedSubview(soundCheckbox)
         stack.addArrangedSubview(soundRow)
 
+        let confirmationNote = NSTextField(
+            labelWithString: "Charging milestones use a separate, positive confirmation chime so they never sound like a low-battery warning."
+        )
+        confirmationNote.font = NSFont.systemFont(ofSize: 12, weight: .regular)
+        confirmationNote.textColor = .secondaryLabelColor
+        confirmationNote.lineBreakMode = .byWordWrapping
+        confirmationNote.maximumNumberOfLines = 2
+        confirmationNote.widthAnchor.constraint(equalToConstant: 560).isActive = true
+        stack.addArrangedSubview(confirmationNote)
+
         return makeSection(
             title: "Audio warning alerts",
-            subtitle: "Pick a macOS system sound and test it before relying on it.",
+            subtitle: "Choose the original siren, the new Warm Chime, or a macOS system sound, then test it before relying on it.",
             content: stack
         )
     }

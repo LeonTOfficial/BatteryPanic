@@ -47,6 +47,13 @@ final class OverlayView: NSView {
         }
     }
 
+    var festiveAccentsEnabled: Bool = false {
+        didSet {
+            needsDisplay = true
+            updateAccessibilityMetadata()
+        }
+    }
+
     override init(frame frameRect: NSRect) {
         super.init(frame: frameRect)
         setAccessibilityElement(true)
@@ -157,8 +164,58 @@ final class OverlayView: NSView {
         accentColor.withAlphaComponent(outlineAlpha).setStroke()
         outline.stroke()
 
+        if festiveAccentsEnabled {
+            drawFestiveAccents(around: cardRect, pulse: pulse)
+        }
         drawWarningIcon(in: cardRect, pulse: pulse)
         drawWarningText(in: cardRect)
+    }
+
+    private func drawFestiveAccents(around cardRect: NSRect, pulse: CGFloat) {
+        let garland = NSBezierPath()
+        garland.move(to: NSPoint(x: cardRect.minX + 24, y: cardRect.minY + 9))
+        garland.curve(
+            to: NSPoint(x: cardRect.maxX - 24, y: cardRect.minY + 9),
+            controlPoint1: NSPoint(x: cardRect.midX - 82, y: cardRect.minY + 18),
+            controlPoint2: NSPoint(x: cardRect.midX + 82, y: cardRect.minY + 18)
+        )
+        garland.lineWidth = 1.4
+        NSColor.systemGreen.withAlphaComponent(0.52).setStroke()
+        garland.stroke()
+
+        let lightColors: [NSColor] = [.systemRed, .systemGreen, .white]
+        let lightCount = 11
+        for index in 0..<lightCount {
+            let progress = CGFloat(index) / CGFloat(lightCount - 1)
+            let x = cardRect.minX + 27 + ((cardRect.width - 54) * progress)
+            let curve = sin(progress * .pi)
+            let y = cardRect.minY + 8 + (curve * 7)
+            let diameter: CGFloat = 4.2 + (pulse * 0.8)
+            let lightRect = NSRect(
+                x: x - (diameter / 2),
+                y: y - (diameter / 2),
+                width: diameter,
+                height: diameter
+            )
+            lightColors[index % lightColors.count]
+                .withAlphaComponent(0.72 + (pulse * 0.18))
+                .setFill()
+            NSBezierPath(ovalIn: lightRect).fill()
+        }
+
+        let snowflakeColor = NSColor.white.withAlphaComponent(0.70 + (pulse * 0.18))
+        drawText(
+            "❄︎",
+            at: NSPoint(x: cardRect.minX - 34, y: cardRect.midY - 12),
+            font: .systemFont(ofSize: 24, weight: .semibold),
+            color: snowflakeColor
+        )
+        drawText(
+            "❄︎",
+            at: NSPoint(x: cardRect.maxX + 11, y: cardRect.midY - 12),
+            font: .systemFont(ofSize: 24, weight: .semibold),
+            color: NSColor.systemGreen.withAlphaComponent(0.78)
+        )
     }
 
     private func drawWarningIcon(in cardRect: NSRect, pulse: CGFloat) {
@@ -207,15 +264,25 @@ final class OverlayView: NSView {
 
         switch displayMode {
         case .chargeReminder:
-            eyebrow = "CHARGING REMINDER"
-            title = "Battery reached \(percentage)%"
-            subtitle = "You can unplug now, or keep charging."
+            if percentage >= 100 {
+                eyebrow = festiveAccentsEnabled ? "FESTIVE CHARGING COMPLETE" : "CHARGING COMPLETE"
+                title = "Fully charged"
+                subtitle = "Your Mac is ready to go."
+            } else {
+                eyebrow = festiveAccentsEnabled ? "FESTIVE CHARGE MILESTONE" : "CHARGE MILESTONE"
+                title = "Battery reached \(percentage)%"
+                subtitle = "You can unplug now, or keep charging."
+            }
         case .criticalBattery:
-            eyebrow = isTest ? "PREVIEW MODE" : "CRITICAL BATTERY"
+            eyebrow = isTest
+                ? (festiveAccentsEnabled ? "FESTIVE PREVIEW" : "PREVIEW MODE")
+                : "CRITICAL BATTERY"
             title = "\(percentage)% battery left"
             subtitle = timeRemainingText ?? "Plug in now. Your Mac may shut down soon."
         case .lowBattery:
-            eyebrow = isTest ? "PREVIEW MODE" : "LOW BATTERY WARNING"
+            eyebrow = isTest
+                ? (festiveAccentsEnabled ? "FESTIVE PREVIEW" : "PREVIEW MODE")
+                : (festiveAccentsEnabled ? "FESTIVE LOW BATTERY" : "LOW BATTERY WARNING")
             title = "\(percentage)% battery left"
             subtitle = isTest
                 ? "This preview stops automatically after a few seconds."
@@ -306,7 +373,7 @@ final class OverlayView: NSView {
     private var accentColor: NSColor {
         switch displayMode {
         case .chargeReminder:
-            return .systemTeal
+            return .systemGreen
         case .criticalBattery, .lowBattery:
             return .systemRed
         }
@@ -315,7 +382,7 @@ final class OverlayView: NSView {
     private var cardBackgroundColor: NSColor {
         switch displayMode {
         case .chargeReminder:
-            return NSColor(calibratedRed: 0.04, green: 0.12, blue: 0.12, alpha: 0.95)
+            return NSColor(calibratedRed: 0.035, green: 0.13, blue: 0.075, alpha: 0.95)
         case .criticalBattery, .lowBattery:
             return NSColor(calibratedWhite: 0.075, alpha: 0.95)
         }
@@ -333,18 +400,23 @@ final class OverlayView: NSView {
     }
 
     private func updateAccessibilityMetadata() {
-        let label: String
+        var label: String
         let detail: String
         switch displayMode {
         case .chargeReminder:
-            label = "Charging reminder"
-            detail = "Battery reached \(percentage) percent. You can unplug now or keep charging."
+            label = percentage >= 100 ? "Charging complete" : "Charging reminder"
+            detail = percentage >= 100
+                ? "Battery is fully charged. Your Mac is ready to go."
+                : "Battery reached \(percentage) percent. You can unplug now or keep charging."
         case .criticalBattery:
             label = isTest ? "Critical battery preview" : "Critical battery warning"
             detail = "\(percentage) percent battery remaining. \(timeRemainingText ?? "Plug in your charger now.")"
         case .lowBattery:
             label = isTest ? "Low battery preview" : "Low battery warning"
             detail = "\(percentage) percent battery remaining. \(timeRemainingText ?? "Connect your charger.")"
+        }
+        if festiveAccentsEnabled {
+            label = "Festive \(label.lowercased())"
         }
         setAccessibilityLabel(label)
         setAccessibilityValue(detail)

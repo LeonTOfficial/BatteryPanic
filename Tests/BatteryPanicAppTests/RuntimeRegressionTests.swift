@@ -450,6 +450,24 @@ final class OverlayAnimationPolicyTests: XCTestCase {
     }
 }
 
+final class WarningSoundCatalogTests: XCTestCase {
+    func testWarmChimeIsAddedWithoutReplacingTheOriginalSiren() {
+        XCTAssertEqual(WarningSound.defaultSound.source, .siren)
+        XCTAssertEqual(
+            WarningSound.sound(named: "BatteryPanicSiren").source,
+            .siren
+        )
+        XCTAssertEqual(
+            WarningSound.sound(named: "BatteryPanicWarmChime").source,
+            .warmChime
+        )
+        XCTAssertNotEqual(
+            WarningSound.sound(named: "BatteryPanicWarmChime"),
+            WarningSound.defaultSound
+        )
+    }
+}
+
 private final class BlockingBatteryProvider: BatteryProviding {
     private let lock = NSLock()
     private let statuses: [BatteryStatus]

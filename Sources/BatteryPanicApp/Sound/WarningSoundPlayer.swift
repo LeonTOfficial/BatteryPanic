@@ -3,6 +3,7 @@ import AppKit
 protocol WarningSoundPlaying: AnyObject {
     func playWarning(named soundName: String)
     func playLoopingWarning(named soundName: String)
+    func playChargeConfirmation()
     func stop()
 }
 
@@ -10,6 +11,7 @@ final class WarningSoundPlayer: WarningSoundPlaying {
     private var activeSound: NSSound?
     private var repeatTimer: Timer?
     private let sirenTonePlayer = SirenTonePlayer()
+    private let chimeTonePlayer = ChimeTonePlayer()
 
     func playWarning(named soundName: String) {
         playWarning(named: soundName, looping: false)
@@ -23,15 +25,23 @@ final class WarningSoundPlayer: WarningSoundPlaying {
         repeatTimer?.invalidate()
         repeatTimer = nil
         activeSound?.stop()
+        activeSound = nil
+        sirenTonePlayer.stop()
+        chimeTonePlayer.stop()
         let warningSound = WarningSound.sound(named: soundName)
 
-        if warningSound.source == .siren {
+        switch warningSound.source {
+        case .siren:
             activeSound = nil
             sirenTonePlayer.play(looping: looping)
             return
+        case .warmChime:
+            chimeTonePlayer.playWarmWarning(looping: looping)
+            return
+        case .system:
+            break
         }
 
-        sirenTonePlayer.stop()
         if let sound = NSSound(named: NSSound.Name(warningSound.name)) {
             activeSound = sound
             sound.loops = false
@@ -53,11 +63,21 @@ final class WarningSoundPlayer: WarningSoundPlaying {
         }
     }
 
+    func playChargeConfirmation() {
+        repeatTimer?.invalidate()
+        repeatTimer = nil
+        activeSound?.stop()
+        activeSound = nil
+        sirenTonePlayer.stop()
+        chimeTonePlayer.playChargeConfirmation()
+    }
+
     func stop() {
         repeatTimer?.invalidate()
         repeatTimer = nil
         activeSound?.stop()
         activeSound = nil
         sirenTonePlayer.stop()
+        chimeTonePlayer.stop()
     }
 }

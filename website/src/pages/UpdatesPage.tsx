@@ -3,7 +3,10 @@ import { RefreshCw, Sparkles, Battery, LayoutPanelTop, ShieldCheck, FileText, Ra
 import { links } from "../content";
 
 const latest = [
-  "A calm festive December card brings a seasonal touch without changing any battery warning",
+  "December styling now adds subtle festive lights and snowflakes to the dashboard and warning overlays",
+  "A new selectable Warm Chime joins the unchanged Battery Panic Siren",
+  "Charging reminders use a separate ascending confirmation sound and a clear green 100% state",
+  "Battery history now sits in a cleaner rounded card with a clearer range selector",
   "The new protection overview shows low-battery, charging-reminder, and sound settings at a glance",
   "Festive accents are optional, local-only, and automatically stay hidden outside December",
   "Alarm snoozes are defensively capped at the documented 30-minute safety limit",
@@ -15,7 +18,7 @@ const releaseHistory = [
   {
     version: "0.8.0",
     title: "Festive polish and safer controls",
-    text: "Optional December accents, a modern protection overview, bounded alarm snoozes, and Sparkle 2.10.1.",
+    text: "Festive dashboard and alarm accents, friendlier sounds, positive charging feedback, a clearer history card, bounded snoozes, and Sparkle 2.10.1.",
     href: `${import.meta.env.BASE_URL}sparkle-release-notes/0.8.0/`,
     current: true,
   },

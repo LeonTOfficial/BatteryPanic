@@ -3,7 +3,11 @@
 ## Unreleased
 
 - Added optional festive December accents to the native menu dashboard, enabled by default and removable in Settings without changing alarm behavior.
+- Extended the December style to warning overlays with a subtle light garland and snowflake accents while keeping critical wording and safety colors clear.
+- Added a selectable synthesized Warm Chime without removing or changing the existing Battery Panic Siren.
+- Added a separate ascending confirmation chime and green completion overlay for charging reminders, including explicit fully charged copy at 100%.
 - Added a modern protection overview so low-battery, charging-reminder, and sound settings are visible at a glance.
+- Reworked the menu battery-history area into a modern rounded card with clearer hierarchy, range selection, and chart affordance.
 - Capped all alarm snoozes at the documented 30-minute safety limit, even when malformed or oversized durations are supplied internally.
 - Updated the vendored, checksum-verified Sparkle framework from 2.9.5 to 2.10.1 while preserving the existing EdDSA trust root.
 - Improved the GitHub action in Settings so it opens the Battery Panic repository directly.

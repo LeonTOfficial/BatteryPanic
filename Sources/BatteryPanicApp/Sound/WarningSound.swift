@@ -3,6 +3,7 @@ import Foundation
 enum WarningSoundSource: Equatable {
     case system
     case siren
+    case warmChime
 }
 
 struct WarningSound: Equatable {
@@ -12,6 +13,7 @@ struct WarningSound: Equatable {
 
     static let availableSounds: [WarningSound] = [
         WarningSound(name: "BatteryPanicSiren", displayName: "Battery Panic Siren", source: .siren),
+        WarningSound(name: "BatteryPanicWarmChime", displayName: "Warm Chime", source: .warmChime),
         WarningSound(name: "Basso", displayName: "Basso", source: .system),
         WarningSound(name: "Blow", displayName: "Blow", source: .system),
         WarningSound(name: "Bottle", displayName: "Bottle", source: .system),

@@ -646,12 +646,10 @@ private struct HistoryRangeButton: NSViewRepresentable {
         button.state = .off
         button.highlight(false)
         button.attributedTitle = NSAttributedString(
-            string: title,
+            string: "\(title)  ▾",
             attributes: [
-                .font: NSFont.systemFont(ofSize: 15, weight: .semibold),
-                .foregroundColor: NSColor.labelColor,
-                .underlineStyle: NSUnderlineStyle.single.rawValue,
-                .underlineColor: NSColor.labelColor.withAlphaComponent(0.72)
+                .font: NSFont.systemFont(ofSize: 14, weight: .semibold),
+                .foregroundColor: NSColor.controlAccentColor
             ]
         )
         button.setAccessibilityLabel("History range, \(title)")
@@ -841,15 +839,34 @@ struct BatteryDashboardView: View {
     }
 
     private var history: some View {
-        VStack(alignment: .leading, spacing: 13) {
-            HistoryRangeButton(title: model.selectedRange.heading) {
-                withAnimation(rangePickerAnimation) {
-                    model.toggleRangePicker()
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .center, spacing: 10) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Battery history")
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(.secondary)
+                        .textCase(.uppercase)
+                        .tracking(0.7)
+
+                    HistoryRangeButton(title: model.selectedRange.heading) {
+                        withAnimation(rangePickerAnimation) {
+                            model.toggleRangePicker()
+                        }
+                    }
+                    .frame(width: 132, height: 22, alignment: .leading)
+                    .accessibilityLabel("History range, \(model.selectedRange.heading)")
+                    .accessibilityHint("Opens 30 minute, one hour, day, and week ranges")
                 }
+
+                Spacer(minLength: 0)
+
+                Image(systemName: "chart.line.uptrend.xyaxis")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(Color.accentColor)
+                    .frame(width: 30, height: 30)
+                    .background(Color.accentColor.opacity(0.11), in: Circle())
+                    .accessibilityHidden(true)
             }
-            .frame(width: 112, height: 20, alignment: .leading)
-            .accessibilityLabel("History range, \(model.selectedRange.heading)")
-            .accessibilityHint("Opens 30 minute, one hour, day, and week ranges")
 
             if model.isRangePickerExpanded {
                 historyRangePicker
@@ -871,8 +888,21 @@ struct BatteryDashboardView: View {
                 }
             }
         }
-        .padding(.horizontal, 22)
-        .padding(.vertical, 15)
+        .padding(14)
+        .background(
+            LinearGradient(
+                colors: [Color.accentColor.opacity(0.055), Color.secondary.opacity(0.025)],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            ),
+            in: RoundedRectangle(cornerRadius: 15)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 15)
+                .stroke(Color.secondary.opacity(0.14), lineWidth: 0.8)
+        )
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
     }
 
     private var festiveBanner: some View {

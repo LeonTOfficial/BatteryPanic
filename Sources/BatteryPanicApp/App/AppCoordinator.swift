@@ -194,6 +194,7 @@ final class AppCoordinator {
                 pulseSpeed: settings.pulseSpeed,
                 pulseIntensity: isCritical ? max(settings.pulseIntensity, 1.35) : settings.pulseIntensity,
                 displayMode: isCritical ? .criticalBattery : .lowBattery,
+                festiveAccentsEnabled: showsFestiveAccents(using: settings),
                 isTest: false
             )
             alarmVisible = true
@@ -238,11 +239,14 @@ final class AppCoordinator {
             pulseSpeed: 0.85,
             pulseIntensity: 0.95,
             displayMode: .chargeReminder,
+            festiveAccentsEnabled: showsFestiveAccents(using: settings),
             isTest: false
         )
         menuBarController.setAlarmVisible(true, mode: .chargeReminder)
         cancelSoundPreview()
-        playWarningSound(using: settings, looping: false)
+        if settings.soundEnabled {
+            soundPlayer.playChargeConfirmation()
+        }
 
         DispatchQueue.main.asyncAfter(deadline: .now() + AppConstants.previewAlarmDuration) { [weak self] in
             guard let self, self.chargeReminderVisible, self.chargeReminderToken == token else { return }
@@ -320,6 +324,7 @@ final class AppCoordinator {
             pulseSpeed: settings.pulseSpeed,
             pulseIntensity: settings.pulseIntensity,
             displayMode: .lowBattery,
+            festiveAccentsEnabled: showsFestiveAccents(using: settings),
             isTest: true
         )
         if settings.soundEnabled {
@@ -364,19 +369,11 @@ final class AppCoordinator {
 
     private func playPreviewSound(named soundName: String) {
         let warningSound = WarningSound.sound(named: soundName)
-        if warningSound.source == .siren {
+        switch warningSound.source {
+        case .siren, .warmChime:
             soundPlayer.playWarning(named: soundName)
-        } else {
+        case .system:
             soundPlayer.playLoopingWarning(named: soundName)
-        }
-    }
-
-    private func playWarningSound(using settings: AlarmSettingsSnapshot, looping: Bool = false) {
-        guard settings.soundEnabled else { return }
-        if looping {
-            soundPlayer.playLoopingWarning(named: settings.selectedSoundName)
-        } else {
-            soundPlayer.playWarning(named: settings.selectedSoundName)
         }
     }
 
@@ -406,5 +403,11 @@ final class AppCoordinator {
             return
         }
         synchronizeActiveAlarmSound(using: settingsStore.snapshot())
+    }
+
+    private func showsFestiveAccents(using settings: AlarmSettingsSnapshot) -> Bool {
+        SeasonalAppearancePolicy.shouldShowFestiveAccents(
+            enabled: settings.festiveModeEnabled
+        )
     }
 }
