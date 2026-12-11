@@ -911,21 +911,21 @@ struct BatteryDashboardView: View {
                 Circle()
                     .fill(
                         LinearGradient(
-                            colors: [Color.red.opacity(0.18), Color.green.opacity(0.18)],
+                            colors: [Color.cyan.opacity(0.22), Color.blue.opacity(0.18)],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         )
                     )
                 Image(systemName: "snowflake")
                     .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(Color(red: 0.10, green: 0.55, blue: 0.38))
+                    .foregroundStyle(Color(red: 0.12, green: 0.58, blue: 0.94))
             }
             .frame(width: 34, height: 34)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text("Merry & charged")
                     .font(.system(size: 13, weight: .semibold))
-                Text("Seasonal style is on • alerts stay unchanged.")
+                Text("Frosty style is on • warning text stays clear.")
                     .font(.system(size: 11.5))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -933,13 +933,13 @@ struct BatteryDashboardView: View {
             Spacer(minLength: 0)
             Image(systemName: "sparkles")
                 .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(Color.red.opacity(0.78))
+                .foregroundStyle(Color.cyan.opacity(0.88))
         }
         .padding(.horizontal, 14)
         .frame(height: 52)
         .background(
             LinearGradient(
-                colors: [Color.green.opacity(0.055), Color.red.opacity(0.055)],
+                colors: [Color.cyan.opacity(0.085), Color.blue.opacity(0.075)],
                 startPoint: .leading,
                 endPoint: .trailing
             ),
@@ -952,7 +952,7 @@ struct BatteryDashboardView: View {
         .padding(.horizontal, 22)
         .padding(.vertical, 8)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Festive December accents. Safety alerts are unchanged.")
+        .accessibilityLabel("Frosty December accents. Warning text and safety behavior remain clear.")
     }
 
     private var historyRangePicker: some View {

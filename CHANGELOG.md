@@ -3,8 +3,8 @@
 ## Unreleased
 
 - Added optional festive December accents to the native menu dashboard, enabled by default and removable in Settings without changing alarm behavior.
-- Extended the December style to warning overlays with a subtle light garland and snowflake accents while keeping critical wording and safety colors clear.
-- Added a selectable synthesized Warm Chime without removing or changing the existing Battery Panic Siren.
+- Extended the December style to warning overlays with a frosty blue glow, drifting cold mist and snowflakes, heavier ice crystals, and animated perimeter lights while keeping critical wording clear.
+- Added selectable synthesized Warm Chime and Winter Bells sounds without removing or changing the existing Battery Panic Siren.
 - Added a separate ascending confirmation chime and green completion overlay for charging reminders, including explicit fully charged copy at 100%.
 - Added a modern protection overview so low-battery, charging-reminder, and sound settings are visible at a glance.
 - Reworked the menu battery-history area into a modern rounded card with clearer hierarchy, range selection, and chart affordance.

@@ -18,7 +18,7 @@ final class SettingsWindowController: NSWindowController {
     private let chargeReminderCheckbox = NSButton(checkboxWithTitle: "Remind me while charging", target: nil, action: nil)
     private let soundCheckbox = NSButton(checkboxWithTitle: "Play warning sound", target: nil, action: nil)
     private let launchAtLoginCheckbox = NSButton(checkboxWithTitle: "Start at login", target: nil, action: nil)
-    private let festiveModeCheckbox = NSButton(checkboxWithTitle: "Show festive December accents", target: nil, action: nil)
+    private let festiveModeCheckbox = NSButton(checkboxWithTitle: "Show frosty December accents", target: nil, action: nil)
     private let pauseButton = NSButton(title: "Pause Alarms for 30 Minutes", target: nil, action: nil)
     private let pauseInfoLabel = NSTextField(labelWithString: "Battery Panic cannot be disabled forever.")
     private let statusLabel = NSTextField(labelWithString: "Ready")
@@ -379,9 +379,9 @@ final class SettingsWindowController: NSWindowController {
         festiveModeCheckbox.target = self
         festiveModeCheckbox.action = #selector(festiveModeChanged)
         festiveModeCheckbox.controlSize = .large
-        festiveModeCheckbox.toolTip = "Adds a small seasonal card in December. Alarm colors, sounds, and behavior do not change."
+        festiveModeCheckbox.toolTip = "Adds icy blue December styling. Alarm thresholds, sounds, and behavior do not change."
 
-        let detail = NSTextField(labelWithString: "A quiet snowflake card appears in the menu dashboard during December. It uses no network access and never changes alarm behavior.")
+        let detail = NSTextField(labelWithString: "An icy blue snowflake card and frosty warning accents appear during December. They use no network access and never change alarm behavior.")
         detail.font = NSFont.systemFont(ofSize: 12, weight: .regular)
         detail.textColor = .secondaryLabelColor
         detail.lineBreakMode = .byWordWrapping
@@ -472,7 +472,7 @@ final class SettingsWindowController: NSWindowController {
 
         return makeSection(
             title: "Audio warning alerts",
-            subtitle: "Choose the original siren, the new Warm Chime, or a macOS system sound, then test it before relying on it.",
+            subtitle: "Choose the original siren, Warm Chime, the festive Winter Bells, or a macOS system sound, then test it before relying on it.",
             content: stack
         )
     }

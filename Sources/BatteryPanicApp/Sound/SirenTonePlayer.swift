@@ -111,6 +111,10 @@ final class ChimeTonePlayer {
         play(notes: chargeConfirmationNotes, duration: 1.65, looping: false)
     }
 
+    func playWinterBells(looping: Bool) {
+        play(notes: winterBellNotes, duration: 2.85, looping: looping)
+    }
+
     func stop() {
         player.stop()
     }
@@ -216,6 +220,22 @@ final class ChimeTonePlayer {
             Note(start: 0.18, duration: 0.76, frequency: 659.25, amplitude: 0.20),
             Note(start: 0.38, duration: 0.82, frequency: 783.99, amplitude: 0.22),
             Note(start: 0.66, duration: 0.90, frequency: 1_046.50, amplitude: 0.21)
+        ]
+    }
+
+    private var winterBellNotes: [Note] {
+        [
+            Note(start: 0.00, duration: 0.52, frequency: 659.25, amplitude: 0.18),
+            Note(start: 0.24, duration: 0.52, frequency: 659.25, amplitude: 0.18),
+            Note(start: 0.48, duration: 0.78, frequency: 659.25, amplitude: 0.20),
+            Note(start: 0.94, duration: 0.52, frequency: 659.25, amplitude: 0.18),
+            Note(start: 1.18, duration: 0.52, frequency: 659.25, amplitude: 0.18),
+            Note(start: 1.42, duration: 0.78, frequency: 659.25, amplitude: 0.20),
+            Note(start: 1.84, duration: 0.58, frequency: 659.25, amplitude: 0.18),
+            Note(start: 2.08, duration: 0.58, frequency: 783.99, amplitude: 0.20),
+            Note(start: 2.32, duration: 0.50, frequency: 523.25, amplitude: 0.18),
+            Note(start: 2.52, duration: 0.32, frequency: 587.33, amplitude: 0.17),
+            Note(start: 2.68, duration: 0.17, frequency: 659.25, amplitude: 0.20),
         ]
     }
 }

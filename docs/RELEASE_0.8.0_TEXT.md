@@ -18,10 +18,10 @@ If macOS warns that the developer cannot be verified, open Privacy & Security se
 
 ## What's new
 
-- Optional seasonal snowflake styling appears only during December.
-- December warning overlays add a subtle light garland and snowflakes without weakening critical safety wording.
+- Optional icy blue snowflake styling appears only during December.
+- December warning overlays replace the usual red treatment with a larger frosty card, blue glow, drifting cold mist and snowflakes, heavier ice crystals, and animated perimeter lights without weakening critical safety wording.
 - A modern protection overview summarizes the most important warning settings.
-- A new selectable Warm Chime sits alongside the unchanged Battery Panic Siren.
+- New selectable Warm Chime and festive Winter Bells sounds sit alongside the unchanged Battery Panic Siren.
 - Charging reminders use a separate ascending confirmation sound; a 100% reminder clearly says “Fully charged.”
 - The menu battery-history area has a clearer rounded-card layout and range selector.
 - Festive styling is local-only and never changes alarm thresholds.

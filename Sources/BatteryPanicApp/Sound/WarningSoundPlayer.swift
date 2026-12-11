@@ -38,6 +38,9 @@ final class WarningSoundPlayer: WarningSoundPlaying {
         case .warmChime:
             chimeTonePlayer.playWarmWarning(looping: looping)
             return
+        case .winterBells:
+            chimeTonePlayer.playWinterBells(looping: looping)
+            return
         case .system:
             break
         }

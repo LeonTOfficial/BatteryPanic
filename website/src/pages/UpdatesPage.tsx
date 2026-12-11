@@ -3,7 +3,8 @@ import { RefreshCw, Sparkles, Battery, LayoutPanelTop, ShieldCheck, FileText, Ra
 import { links } from "../content";
 
 const latest = [
-  "December styling now adds subtle festive lights and snowflakes to the dashboard and warning overlays",
+  "December styling now adds a larger frosted card, moving cold mist and snowflakes, heavy ice crystals, and animated lights curled around the screen edge",
+  "New selectable Winter Bells add a festive sound without replacing the original siren or Warm Chime",
   "A new selectable Warm Chime joins the unchanged Battery Panic Siren",
   "Charging reminders use a separate ascending confirmation sound and a clear green 100% state",
   "Battery history now sits in a cleaner rounded card with a clearer range selector",

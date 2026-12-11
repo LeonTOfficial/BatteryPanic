@@ -461,8 +461,16 @@ final class WarningSoundCatalogTests: XCTestCase {
             WarningSound.sound(named: "BatteryPanicWarmChime").source,
             .warmChime
         )
+        XCTAssertEqual(
+            WarningSound.sound(named: "BatteryPanicWinterBells").source,
+            .winterBells
+        )
         XCTAssertNotEqual(
             WarningSound.sound(named: "BatteryPanicWarmChime"),
+            WarningSound.defaultSound
+        )
+        XCTAssertNotEqual(
+            WarningSound.sound(named: "BatteryPanicWinterBells"),
             WarningSound.defaultSound
         )
     }

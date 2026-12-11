@@ -382,7 +382,7 @@ final class AppCoordinator {
     private func playPreviewSound(named soundName: String) {
         let warningSound = WarningSound.sound(named: soundName)
         switch warningSound.source {
-        case .siren, .warmChime:
+        case .siren, .warmChime, .winterBells:
             soundPlayer.playWarning(named: soundName)
         case .system:
             soundPlayer.playLoopingWarning(named: soundName)
