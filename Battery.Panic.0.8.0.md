@@ -19,7 +19,7 @@ Battery Panic 0.8.0 adds a calm Christmas-season look, makes important protectio
 ### Safer and More Current
 
 - Internal alarm snoozes are defensively capped at the documented 30-minute maximum.
-- The checksum-verified updater framework is updated from Sparkle 2.9.5 to 2.10.1.
+- The checksum-verified updater framework is updated to Sparkle 2.10.1 from 2.9.5.
 - The existing EdDSA update trust root is unchanged, and update checks still send no system profile.
 - New native render tests cover both the dashboard and Settings window.
 
