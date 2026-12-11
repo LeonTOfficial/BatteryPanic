@@ -18,6 +18,7 @@ final class AppCoordinator {
     private var alarmVisible = false
     private var chargeReminderVisible = false
     private var chargeReminderShownThisSession = false
+    private var chargeCompletionShownThisSession = false
     private var chargeReminderArmedThisSession = false
     private var chargeReminderToken = UUID()
     private var testAlarmVisible = false
@@ -172,6 +173,7 @@ final class AppCoordinator {
         let settings = settingsStore.snapshot()
         if AlarmPolicy.shouldResetChargeReminder(status: status, settings: settings) {
             chargeReminderShownThisSession = false
+            chargeCompletionShownThisSession = false
             chargeReminderArmedThisSession = false
             hideChargeReminder()
         }
@@ -207,12 +209,19 @@ final class AppCoordinator {
             hideActiveAlarm()
         }
 
-        if AlarmPolicy.shouldShowChargeReminder(
+        let shouldShowConfiguredReminder = AlarmPolicy.shouldShowChargeReminder(
             status: status,
             settings: settings,
             alreadyShownThisSession: chargeReminderShownThisSession,
             hasObservedBelowThresholdThisSession: chargeReminderArmedThisSession
-        ) {
+        )
+        let shouldShowFullChargeConfirmation = AlarmPolicy.shouldShowChargeCompletion(
+            status: status,
+            settings: settings,
+            completionAlreadyShownThisSession: chargeCompletionShownThisSession,
+            hasObservedBelowThresholdThisSession: chargeReminderArmedThisSession
+        )
+        if shouldShowConfiguredReminder || shouldShowFullChargeConfirmation {
             showChargeReminder(status: status, settings: settings)
         }
     }
@@ -232,6 +241,9 @@ final class AppCoordinator {
         chargeReminderToken = token
         chargeReminderVisible = true
         chargeReminderShownThisSession = true
+        if status.percentage >= 100 {
+            chargeCompletionShownThisSession = true
+        }
 
         overlayManager.show(
             status: status,
