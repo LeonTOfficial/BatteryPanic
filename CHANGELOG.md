@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Added optional festive December accents to the native menu dashboard, enabled by default and removable in Settings without changing alarm behavior.
+- Added a modern protection overview so low-battery, charging-reminder, and sound settings are visible at a glance.
+- Capped all alarm snoozes at the documented 30-minute safety limit, even when malformed or oversized durations are supplied internally.
+- Updated the vendored, checksum-verified Sparkle framework from 2.9.5 to 2.10.1 while preserving the existing EdDSA trust root.
+- Improved the GitHub action in Settings so it opens the Battery Panic repository directly.
+
 ## 0.7.0
 
 - Added quiet launch and reopen update probes that present Sparkle only when a newer release exists, while preserving the manual update action.

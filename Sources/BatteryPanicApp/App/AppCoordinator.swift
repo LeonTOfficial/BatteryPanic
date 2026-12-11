@@ -270,7 +270,7 @@ final class AppCoordinator {
     }
 
     private func openGitHub() {
-        guard let url = URL(string: "https://github.com/LeonTOfficial") else { return }
+        guard let url = URL(string: "https://github.com/LeonTOfficial/BatteryPanic") else { return }
         NSWorkspace.shared.open(url)
     }
 

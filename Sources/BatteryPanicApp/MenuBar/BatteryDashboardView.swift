@@ -762,6 +762,10 @@ struct BatteryDashboardView: View {
         VStack(spacing: 0) {
             hero
             divider
+            if showsFestiveAccents {
+                festiveBanner
+                divider
+            }
             history
             divider
             health
@@ -869,6 +873,56 @@ struct BatteryDashboardView: View {
         }
         .padding(.horizontal, 22)
         .padding(.vertical, 15)
+    }
+
+    private var festiveBanner: some View {
+        HStack(spacing: 12) {
+            ZStack {
+                Circle()
+                    .fill(
+                        LinearGradient(
+                            colors: [Color.red.opacity(0.18), Color.green.opacity(0.18)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                Image(systemName: "snowflake")
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(Color(red: 0.10, green: 0.55, blue: 0.38))
+            }
+            .frame(width: 34, height: 34)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Merry & charged")
+                    .font(.system(size: 13, weight: .semibold))
+                Text("Seasonal style is on • alerts stay unchanged.")
+                    .font(.system(size: 11.5))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "sparkles")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(Color.red.opacity(0.78))
+        }
+        .padding(.horizontal, 14)
+        .frame(height: 52)
+        .background(
+            LinearGradient(
+                colors: [Color.green.opacity(0.055), Color.red.opacity(0.055)],
+                startPoint: .leading,
+                endPoint: .trailing
+            ),
+            in: RoundedRectangle(cornerRadius: 12)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 12)
+                .stroke(Color.secondary.opacity(0.13), lineWidth: 0.8)
+        )
+        .padding(.horizontal, 22)
+        .padding(.vertical, 8)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Festive December accents. Safety alerts are unchanged.")
     }
 
     private var historyRangePicker: some View {
@@ -1394,6 +1448,12 @@ struct BatteryDashboardView: View {
             .fill(Color.secondary.opacity(0.18))
             .frame(height: 1)
             .padding(.horizontal, 22)
+    }
+
+    private var showsFestiveAccents: Bool {
+        SeasonalAppearancePolicy.shouldShowFestiveAccents(
+            enabled: model.settings.festiveModeEnabled
+        )
     }
 
     private var percentageText: String {

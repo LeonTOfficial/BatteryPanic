@@ -40,8 +40,8 @@ Before creating a GitHub Release:
 1. Confirm the canonical release identity in `Config/Version.xcconfig`:
 
 ```text
-MARKETING_VERSION = 0.7.0
-CURRENT_PROJECT_VERSION = 23
+MARKETING_VERSION = 0.8.0
+CURRENT_PROJECT_VERSION = 24
 ```
 
 The app Info.plist, SwiftPM packaging script, Xcode project, website, README,
@@ -67,19 +67,19 @@ swift test
 ```bash
 ./scripts/generate_appcast.sh
 ./scripts/check_version_consistency.sh
-swift scripts/verify_appcast_update.swift outputs/Battery.Panic.0.7.0.zip
+swift scripts/verify_appcast_update.swift outputs/Battery.Panic.0.8.0.zip
 ```
 
 5. Check `outputs/` contains:
 
 ```text
 Battery Panic.app
-Battery.Panic.0.7.0.zip
-Battery.Panic.0.7.0.dmg
+Battery.Panic.0.8.0.zip
+Battery.Panic.0.8.0.dmg
 ```
 
 6. Confirm the ZIP contains the finished `.app`, not source code, and reports
-   version `0.7.0`, build `23`, and an `arm64` app executable.
+   version `0.8.0`, build `24`, and an `arm64` app executable.
 7. Open the exact final DMG and complete a visual Finder-window QA before it
    can be uploaded:
    - Confirm the background artwork is centered in the DMG window and sized to
@@ -100,10 +100,10 @@ Battery.Panic.0.7.0.dmg
    commits, and tag that exact `main` commit. Do not rebuild the signed ZIP.
 10. Upload both files to the GitHub Release before relying on the direct README links.
 11. After uploading, the README links should resolve:
-   - `https://github.com/LeonTOfficial/BatteryPanic/releases/download/v0.7.0/Battery.Panic.0.7.0.dmg`
-   - `https://github.com/LeonTOfficial/BatteryPanic/releases/download/v0.7.0/Battery.Panic.0.7.0.zip`
+   - `https://github.com/LeonTOfficial/BatteryPanic/releases/download/v0.8.0/Battery.Panic.0.8.0.dmg`
+   - `https://github.com/LeonTOfficial/BatteryPanic/releases/download/v0.8.0/Battery.Panic.0.8.0.zip`
 
-The 0.7.0 package is an Apple Silicon (`arm64`) build. Its nested Sparkle
+The 0.8.0 package is an Apple Silicon (`arm64`) build. Its nested Sparkle
 components and app bundle are signed inside-out with an ad-hoc signature and
 verified after assembly. It is not Developer ID signed, does not have an Apple
 notarization ticket, and does not have a GitHub artifact attestation. Do not
@@ -113,33 +113,33 @@ claim any of those properties in release notes or announcements.
 
 Create a new release with these values:
 
-- Tag: `v0.7.0`
-- Release title: `Battery Panic 0.7.0`
+- Tag: `v0.8.0`
+- Release title: `Battery Panic 0.8.0`
 - Release label: leave as `None` for a normal release. Use `Pre-release` only if you want to clearly mark it as a test build.
 - Attached binaries:
-  - `outputs/Battery.Panic.0.7.0.dmg`
-  - `outputs/Battery.Panic.0.7.0.zip`
+  - `outputs/Battery.Panic.0.8.0.dmg`
+  - `outputs/Battery.Panic.0.8.0.zip`
 
 Do not upload only GitHub's automatically generated source code archives as the main user download. Those are useful for developers, but normal users need the `.dmg` or `.zip` app package.
 
 You can copy the prepared release description from:
 
 ```text
-docs/RELEASE_0.7.0_TEXT.md
+docs/RELEASE_0.8.0_TEXT.md
 ```
 
 Suggested release description:
 
 ```markdown
-Battery Panic 0.7.0 makes update notices more reliable and refines the native
+Battery Panic 0.8.0 makes update notices more reliable and refines the native
 battery-history chart while keeping every measurement honest and local.
 
 Download:
-- Recommended: `Battery.Panic.0.7.0.dmg`
-- Fallback: `Battery.Panic.0.7.0.zip`
+- Recommended: `Battery.Panic.0.8.0.dmg`
+- Fallback: `Battery.Panic.0.8.0.zip`
 
 Install with DMG:
-1. Download `Battery.Panic.0.7.0.dmg`.
+1. Download `Battery.Panic.0.8.0.dmg`.
 2. Open it.
 3. Drag `Battery Panic.app` into Applications.
 4. Open Battery Panic from Applications.
@@ -171,8 +171,8 @@ attestation. macOS may require Open Anyway on first launch.
 Commit the appcast generated and verified in step 4 before publishing:
 
 ```bash
-git add appcast.xml Battery.Panic.0.7.0.md
-git commit -m "Update Sparkle appcast for 0.7.0"
+git add appcast.xml Battery.Panic.0.8.0.md
+git commit -m "Update Sparkle appcast for 0.8.0"
 ```
 
 Generate the appcast only from the exact ZIP that will be uploaded using the existing
@@ -180,7 +180,7 @@ Battery Panic Sparkle signing key. Never rebuild or replace that ZIP afterward,
 and never generate, rotate, print, or commit the private key. Merge the reviewed
 release commits, tag that exact `main` commit, and upload the already verified
 ZIP and DMG. After publication, wait for Release Guard and verify that its public
-ZIP check is for `0.7.0` rather than an older feed item.
+ZIP check is for `0.8.0` rather than an older feed item.
 
 ## Screenshots
 

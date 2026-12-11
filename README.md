@@ -16,10 +16,10 @@ For normal users, download the finished DMG below. Do **not** use GitHub's **Cod
 
 **Latest app download:**
 
-- [Download Battery Panic 0.7.0 DMG](https://github.com/LeonTOfficial/BatteryPanic/releases/download/v0.7.0/Battery.Panic.0.7.0.dmg)
+- [Download Battery Panic 0.8.0 DMG](https://github.com/LeonTOfficial/BatteryPanic/releases/download/v0.8.0/Battery.Panic.0.8.0.dmg)
 - [All releases and fallback ZIP](https://github.com/LeonTOfficial/BatteryPanic/releases)
 
-Use `Battery.Panic.0.7.0.zip` only as a fallback if the DMG does not work.
+Use `Battery.Panic.0.8.0.zip` only as a fallback if the DMG does not work.
 
 DMG install:
 
@@ -66,6 +66,8 @@ See the full install guide: [`docs/INSTALL.md`](docs/INSTALL.md).
 ## Features
 
 - Native macOS menu bar app.
+- Optional festive December card that never changes alarm behavior and can be disabled in Settings.
+- Modern protection overview for low-battery, charging-reminder, and sound settings.
 - Native menu dashboard with real battery percentage, remaining time, power state, health, and alarm state.
 - Private on-device battery history with 30-minute, one-hour, one-day, and one-week views.
 - Smooth history chart with exact hover values, average drain, short forecast, and real charging segments.
@@ -81,7 +83,7 @@ See the full install guide: [`docs/INSTALL.md`](docs/INSTALL.md).
 - Test buttons for both the red overlay and the selected sound.
 - Live in-settings overlay preview that updates while you move pulse controls.
 - Fixed short 4-second red-screen preview for safe testing.
-- Secure Sparkle 2.9.5 updates with daily checks and automatic background installation when macOS permits it.
+- Secure Sparkle 2.10.1 updates with daily checks and automatic background installation when macOS permits it.
 - Manual **Check for Updates...** action remains available in the menu bar.
 - Optional launch at login.
 - First-run welcome/setup window.

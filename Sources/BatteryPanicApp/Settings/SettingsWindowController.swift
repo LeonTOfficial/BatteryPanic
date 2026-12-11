@@ -18,9 +18,13 @@ final class SettingsWindowController: NSWindowController {
     private let chargeReminderCheckbox = NSButton(checkboxWithTitle: "Remind me while charging", target: nil, action: nil)
     private let soundCheckbox = NSButton(checkboxWithTitle: "Play warning sound", target: nil, action: nil)
     private let launchAtLoginCheckbox = NSButton(checkboxWithTitle: "Start at login", target: nil, action: nil)
+    private let festiveModeCheckbox = NSButton(checkboxWithTitle: "Show festive December accents", target: nil, action: nil)
     private let pauseButton = NSButton(title: "Pause Alarms for 30 Minutes", target: nil, action: nil)
     private let pauseInfoLabel = NSTextField(labelWithString: "Battery Panic cannot be disabled forever.")
     private let statusLabel = NSTextField(labelWithString: "Ready")
+    private let protectionAlarmValueLabel = NSTextField(labelWithString: "Warns at 10%")
+    private let protectionChargeValueLabel = NSTextField(labelWithString: "Reminder at 80%")
+    private let protectionSoundValueLabel = NSTextField(labelWithString: "Sound on")
     private weak var scrollView: NSScrollView?
 
     var onTestAlarm: (() -> Void)?
@@ -89,11 +93,13 @@ final class SettingsWindowController: NSWindowController {
         stack.translatesAutoresizingMaskIntoConstraints = false
 
         stack.addArrangedSubview(makeHeader())
+        stack.addArrangedSubview(makeProtectionOverview())
         stack.addArrangedSubview(makeThresholdSection())
         stack.addArrangedSubview(makeChargingReminderSection())
         stack.addArrangedSubview(makeOverlaySection())
         stack.addArrangedSubview(makeSoundSection())
         stack.addArrangedSubview(makeBehaviorSection())
+        stack.addArrangedSubview(makeAppearanceSection())
         stack.addArrangedSubview(makeCreatorSection())
         stack.addArrangedSubview(makeFooter())
 
@@ -188,6 +194,107 @@ final class SettingsWindowController: NSWindowController {
         )
     }
 
+    private func makeProtectionOverview() -> NSView {
+        let card = NSView()
+        card.wantsLayer = true
+        card.layer?.cornerRadius = 16
+        card.layer?.borderWidth = 1
+        card.layer?.borderColor = NSColor.systemGreen.withAlphaComponent(0.24).cgColor
+        card.layer?.backgroundColor = NSColor.systemGreen.withAlphaComponent(0.055).cgColor
+        card.translatesAutoresizingMaskIntoConstraints = false
+
+        let title = NSTextField(labelWithString: "Protection overview")
+        title.font = NSFont.systemFont(ofSize: 15, weight: .semibold)
+
+        let subtitle = NSTextField(labelWithString: "Your most important warning settings at a glance. Battery Panic stays local and account-free.")
+        subtitle.font = NSFont.systemFont(ofSize: 12, weight: .regular)
+        subtitle.textColor = .secondaryLabelColor
+        subtitle.lineBreakMode = .byWordWrapping
+        subtitle.maximumNumberOfLines = 2
+        subtitle.widthAnchor.constraint(equalToConstant: 540).isActive = true
+
+        let metrics = NSStackView()
+        metrics.orientation = .horizontal
+        metrics.alignment = .centerY
+        metrics.spacing = 10
+        metrics.distribution = .fillEqually
+        metrics.addArrangedSubview(makeProtectionMetric(
+            symbol: "exclamationmark.triangle.fill",
+            title: "Low battery",
+            valueLabel: protectionAlarmValueLabel,
+            color: .systemRed
+        ))
+        metrics.addArrangedSubview(makeProtectionMetric(
+            symbol: "bolt.fill",
+            title: "Charging",
+            valueLabel: protectionChargeValueLabel,
+            color: .systemGreen
+        ))
+        metrics.addArrangedSubview(makeProtectionMetric(
+            symbol: "speaker.wave.2.fill",
+            title: "Audio",
+            valueLabel: protectionSoundValueLabel,
+            color: .systemBlue
+        ))
+        metrics.widthAnchor.constraint(equalToConstant: 596).isActive = true
+
+        let stack = NSStackView()
+        stack.orientation = .vertical
+        stack.alignment = .leading
+        stack.spacing = 11
+        stack.edgeInsets = NSEdgeInsets(top: 16, left: 20, bottom: 17, right: 20)
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        stack.addArrangedSubview(title)
+        stack.addArrangedSubview(subtitle)
+        stack.addArrangedSubview(metrics)
+        card.addSubview(stack)
+
+        NSLayoutConstraint.activate([
+            card.widthAnchor.constraint(equalToConstant: 636),
+            stack.leadingAnchor.constraint(equalTo: card.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: card.trailingAnchor),
+            stack.topAnchor.constraint(equalTo: card.topAnchor),
+            stack.bottomAnchor.constraint(equalTo: card.bottomAnchor)
+        ])
+        return card
+    }
+
+    private func makeProtectionMetric(
+        symbol: String,
+        title: String,
+        valueLabel: NSTextField,
+        color: NSColor
+    ) -> NSView {
+        let icon = NSImageView()
+        icon.image = NSImage(systemSymbolName: symbol, accessibilityDescription: title)
+        icon.symbolConfiguration = NSImage.SymbolConfiguration(pointSize: 15, weight: .semibold)
+        icon.contentTintColor = color
+        icon.widthAnchor.constraint(equalToConstant: 22).isActive = true
+
+        let titleLabel = NSTextField(labelWithString: title)
+        titleLabel.font = NSFont.systemFont(ofSize: 11, weight: .medium)
+        titleLabel.textColor = .secondaryLabelColor
+
+        valueLabel.font = NSFont.systemFont(ofSize: 12, weight: .semibold)
+        valueLabel.lineBreakMode = .byTruncatingTail
+        valueLabel.setAccessibilityLabel("\(title) status")
+
+        let text = NSStackView()
+        text.orientation = .vertical
+        text.alignment = .leading
+        text.spacing = 2
+        text.addArrangedSubview(titleLabel)
+        text.addArrangedSubview(valueLabel)
+
+        let row = NSStackView()
+        row.orientation = .horizontal
+        row.alignment = .centerY
+        row.spacing = 8
+        row.addArrangedSubview(icon)
+        row.addArrangedSubview(text)
+        return row
+    }
+
     private func makeChargingReminderSection() -> NSView {
         chargeReminderSlider.target = self
         chargeReminderSlider.action = #selector(chargeReminderThresholdChanged)
@@ -264,6 +371,33 @@ final class SettingsWindowController: NSWindowController {
         return makeSection(
             title: "General",
             subtitle: "Choose how Battery Panic runs in the background. Alarm pauses are temporary for safety.",
+            content: stack
+        )
+    }
+
+    private func makeAppearanceSection() -> NSView {
+        festiveModeCheckbox.target = self
+        festiveModeCheckbox.action = #selector(festiveModeChanged)
+        festiveModeCheckbox.controlSize = .large
+        festiveModeCheckbox.toolTip = "Adds a small seasonal card in December. Alarm colors, sounds, and behavior do not change."
+
+        let detail = NSTextField(labelWithString: "A quiet snowflake card appears in the menu dashboard during December. It uses no network access and never changes alarm behavior.")
+        detail.font = NSFont.systemFont(ofSize: 12, weight: .regular)
+        detail.textColor = .secondaryLabelColor
+        detail.lineBreakMode = .byWordWrapping
+        detail.maximumNumberOfLines = 2
+        detail.widthAnchor.constraint(equalToConstant: 560).isActive = true
+
+        let stack = NSStackView()
+        stack.orientation = .vertical
+        stack.alignment = .leading
+        stack.spacing = 8
+        stack.addArrangedSubview(festiveModeCheckbox)
+        stack.addArrangedSubview(detail)
+
+        return makeSection(
+            title: "Appearance",
+            subtitle: "Keep the interface calm, familiar, and optional.",
             content: stack
         )
     }
@@ -530,7 +664,9 @@ final class SettingsWindowController: NSWindowController {
         soundCheckbox.state = settings.soundEnabled ? .on : .off
         selectSound(named: settings.selectedSoundName)
         launchAtLoginCheckbox.state = loginItemService.isEnabled ? .on : .off
+        festiveModeCheckbox.state = settings.festiveModeEnabled ? .on : .off
         updatePauseControls(settings: settings)
+        updateProtectionOverview(settings: settings)
         statusLabel.stringValue = settings.isPaused ? pauseStatusText(settings: settings) : "Ready"
         updateOverlayPreview()
     }
@@ -539,6 +675,7 @@ final class SettingsWindowController: NSWindowController {
         let value = thresholdSlider.integerValue.clamped(to: 1...50)
         thresholdValueLabel.stringValue = "\(value)%"
         settingsStore.setThresholdPercentage(value)
+        updateProtectionOverview(settings: settingsStore.snapshot())
         statusLabel.stringValue = "Threshold set to \(value)%"
     }
 
@@ -546,6 +683,7 @@ final class SettingsWindowController: NSWindowController {
         let enabled = chargeReminderCheckbox.state == .on
         settingsStore.setChargeReminderEnabled(enabled)
         chargeReminderSlider.isEnabled = enabled
+        updateProtectionOverview(settings: settingsStore.snapshot())
         statusLabel.stringValue = enabled ? "Charging reminder enabled" : "Charging reminder disabled"
     }
 
@@ -553,6 +691,7 @@ final class SettingsWindowController: NSWindowController {
         let value = chargeReminderSlider.integerValue.clamped(to: 50...100)
         chargeReminderValueLabel.stringValue = "\(value)%"
         settingsStore.setChargeReminderThresholdPercentage(value)
+        updateProtectionOverview(settings: settingsStore.snapshot())
         statusLabel.stringValue = "Charging reminder set to \(value)%"
     }
 
@@ -580,6 +719,7 @@ final class SettingsWindowController: NSWindowController {
 
     @objc private func soundChanged() {
         settingsStore.setSoundEnabled(soundCheckbox.state == .on)
+        updateProtectionOverview(settings: settingsStore.snapshot())
         statusLabel.stringValue = soundCheckbox.state == .on ? "Sound enabled" : "Sound disabled"
     }
 
@@ -587,6 +727,14 @@ final class SettingsWindowController: NSWindowController {
         let soundName = selectedSoundName()
         settingsStore.setSelectedSoundName(soundName)
         statusLabel.stringValue = "Sound set to \(WarningSound.sound(named: soundName).displayName)"
+    }
+
+    @objc private func festiveModeChanged() {
+        let enabled = festiveModeCheckbox.state == .on
+        settingsStore.setFestiveModeEnabled(enabled)
+        statusLabel.stringValue = enabled
+            ? "Festive December accents enabled"
+            : "Festive accents disabled"
     }
 
     @objc private func testSound() {
@@ -704,6 +852,14 @@ final class SettingsWindowController: NSWindowController {
         pauseInfoLabel.stringValue = settings.isPaused
             ? pauseStatusText(settings: settings)
             : "Temporary safety pause. The alarm automatically turns back on after 30 minutes."
+    }
+
+    private func updateProtectionOverview(settings: AlarmSettingsSnapshot) {
+        protectionAlarmValueLabel.stringValue = "Warns at \(settings.thresholdPercentage)%"
+        protectionChargeValueLabel.stringValue = settings.chargeReminderEnabled
+            ? "Reminder at \(settings.chargeReminderThresholdPercentage)%"
+            : "Reminder off"
+        protectionSoundValueLabel.stringValue = settings.soundEnabled ? "Sound on" : "Sound off"
     }
 
     private func pauseStatusText(settings: AlarmSettingsSnapshot) -> String {

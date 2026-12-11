@@ -998,6 +998,9 @@ final class DashboardRenderingTests: XCTestCase {
         let suiteName = "BatteryPanicDashboardTests.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
         defer { defaults.removePersistentDomain(forName: suiteName) }
+        let isFestivePreview = ProcessInfo.processInfo.environment[
+            "BATTERY_PANIC_DASHBOARD_PREVIEW_FESTIVE"
+        ] == "1"
         let settings = AlarmSettingsSnapshot(
             thresholdPercentage: 20,
             chargeReminderEnabled: true,
@@ -1009,7 +1012,8 @@ final class DashboardRenderingTests: XCTestCase {
             selectedSoundName: WarningSound.defaultSound.name,
             isPaused: true,
             pauseUntil: Date().addingTimeInterval(24 * 60),
-            hasCompletedOnboarding: true
+            hasCompletedOnboarding: true,
+            festiveModeEnabled: isFestivePreview
         )
         let model = BatteryDashboardViewModel(
             settings: settings,
@@ -1071,7 +1075,12 @@ final class DashboardRenderingTests: XCTestCase {
             .background(Color(nsColor: .windowBackgroundColor))
             .environment(\.colorScheme, .light)
         let hostingView = NSHostingView(rootView: content)
-        hostingView.frame = NSRect(x: 0, y: 0, width: 426, height: 505)
+        hostingView.frame = NSRect(
+            x: 0,
+            y: 0,
+            width: 426,
+            height: isFestivePreview ? 580 : 505
+        )
         hostingView.appearance = NSAppearance(named: .aqua)
 
         let window = NSWindow(
@@ -1118,7 +1127,10 @@ final class DashboardRenderingTests: XCTestCase {
         let pngData = try XCTUnwrap(representation.representation(using: .png, properties: [:]))
 
         XCTAssertEqual(hostingView.bounds.width, 426)
-        if isPickerPreview && !capturesAnimatedPicker {
+        if isFestivePreview && !capturesAnimatedPicker {
+            XCTAssertGreaterThanOrEqual(hostingView.bounds.height, 507)
+            XCTAssertLessThanOrEqual(hostingView.bounds.height, isPickerPreview ? 552 : 511)
+        } else if isPickerPreview && !capturesAnimatedPicker {
             XCTAssertGreaterThanOrEqual(hostingView.bounds.height, 475)
             XCTAssertLessThanOrEqual(hostingView.bounds.height, 485)
         } else if !capturesAnimatedPicker {

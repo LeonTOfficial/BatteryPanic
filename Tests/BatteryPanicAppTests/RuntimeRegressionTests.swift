@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import IOKit.ps
 import XCTest
@@ -62,6 +63,112 @@ final class AppSettingsStoreRegressionTests: XCTestCase {
         store.setPulseIntensity(Double.nan)
         XCTAssertEqual(store.snapshot().pulseSpeed, 1.0)
         XCTAssertEqual(store.snapshot().pulseIntensity, 1.0)
+    }
+
+    func testFestiveModeDefaultsOnAndCanBePersistentlyDisabled() {
+        let store = AppSettingsStore(defaults: defaults)
+
+        XCTAssertTrue(store.snapshot().festiveModeEnabled)
+
+        store.setFestiveModeEnabled(false)
+        XCTAssertFalse(store.snapshot().festiveModeEnabled)
+        XCTAssertFalse(AppSettingsStore(defaults: defaults).snapshot().festiveModeEnabled)
+    }
+
+    func testAlarmSnoozeCannotExceedTheSafetyLimit() throws {
+        let store = AppSettingsStore(defaults: defaults)
+        let startedAt = Date()
+
+        store.snoozeAlarm(for: 24 * 60 * 60)
+
+        let pauseUntil = try XCTUnwrap(store.snapshot().pauseUntil)
+        XCTAssertGreaterThan(pauseUntil.timeIntervalSince(startedAt), 29 * 60)
+        XCTAssertLessThanOrEqual(
+            pauseUntil.timeIntervalSince(startedAt),
+            AppConstants.alarmSnoozeDuration + 1
+        )
+    }
+
+    func testFestiveAccentsOnlyAppearInDecemberWhenEnabled() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try XCTUnwrap(TimeZone(secondsFromGMT: 0))
+        let december = try XCTUnwrap(
+            calendar.date(from: DateComponents(year: 2026, month: 12, day: 11))
+        )
+        let november = try XCTUnwrap(
+            calendar.date(from: DateComponents(year: 2026, month: 11, day: 30))
+        )
+
+        XCTAssertTrue(
+            SeasonalAppearancePolicy.shouldShowFestiveAccents(
+                enabled: true,
+                date: december,
+                calendar: calendar
+            )
+        )
+        XCTAssertFalse(
+            SeasonalAppearancePolicy.shouldShowFestiveAccents(
+                enabled: true,
+                date: november,
+                calendar: calendar
+            )
+        )
+        XCTAssertFalse(
+            SeasonalAppearancePolicy.shouldShowFestiveAccents(
+                enabled: false,
+                date: december,
+                calendar: calendar
+            )
+        )
+    }
+}
+
+final class SettingsWindowRenderingTests: XCTestCase {
+    @MainActor
+    func testSettingsWindowRendersAsANonEmptyNativeView() throws {
+        let suiteName = "BatteryPanicSettingsRenderingTests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        defaults.set(true, forKey: "migratedLegacyBundleSettings")
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let controller = SettingsWindowController(
+            settingsStore: AppSettingsStore(defaults: defaults),
+            loginItemService: LoginItemService()
+        )
+        let window = try XCTUnwrap(controller.window)
+        let contentView = try XCTUnwrap(window.contentView)
+        controller.show()
+        defer {
+            window.orderOut(nil)
+            window.close()
+        }
+
+        RunLoop.current.run(until: Date().addingTimeInterval(0.12))
+        contentView.layoutSubtreeIfNeeded()
+        contentView.displayIfNeeded()
+
+        let representation = try XCTUnwrap(
+            contentView.bitmapImageRepForCachingDisplay(in: contentView.bounds)
+        )
+        contentView.cacheDisplay(in: contentView.bounds, to: representation)
+        let pngData = try XCTUnwrap(
+            representation.representation(using: .png, properties: [:])
+        )
+
+        XCTAssertEqual(contentView.bounds.width, 720)
+        XCTAssertEqual(contentView.bounds.height, 860)
+        XCTAssertGreaterThan(pngData.count, 30_000)
+
+        if let outputPath = ProcessInfo.processInfo.environment[
+            "BATTERY_PANIC_SETTINGS_PREVIEW_PATH"
+        ] {
+            let outputURL = URL(fileURLWithPath: outputPath)
+            try FileManager.default.createDirectory(
+                at: outputURL.deletingLastPathComponent(),
+                withIntermediateDirectories: true
+            )
+            try pngData.write(to: outputURL, options: .atomic)
+        }
     }
 }
 
